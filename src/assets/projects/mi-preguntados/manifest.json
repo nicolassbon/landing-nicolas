@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "project": "mi-preguntados",
+  "images": [
+    {
+      "id": "question",
+      "file": "question.png",
+      "alt": "Timed trivia question with four answer choices.",
+      "caption": "A timed trivia round presents one question with four possible answers.",
+      "width": 1599,
+      "height": 767,
+      "source": {
+        "filename": "mi-preguntados-question.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 767
+      }
+    },
+    {
+      "id": "ranking",
+      "file": "ranking.png",
+      "alt": "Trivia leaderboard with player scores and accuracy.",
+      "caption": "A date-filtered leaderboard compares player scores, accuracy, and completed games.",
+      "width": 1598,
+      "height": 773,
+      "source": {
+        "filename": "mi-preguntados-ranking.png",
+        "format": "PNG",
+        "width": 1598,
+        "height": 773
+      }
+    },
+    {
+      "id": "roulette",
+      "file": "roulette.png",
+      "alt": "Category roulette showing the available trivia topics.",
+      "caption": "A category roulette selects the next trivia topic before each round.",
+      "width": 1599,
+      "height": 773,
+      "source": {
+        "filename": "mi-preguntados-roulette.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 773
+      }
+    }
+  ]
+}

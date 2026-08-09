@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "project": "nido",
+  "images": [
+    {
+      "id": "nido-home-dashboard",
+      "file": "nido-home-dashboard.png",
+      "alt": "Nido authenticated home dashboard showing household metrics, pantry items, recipes, and smart recommendations.",
+      "caption": "Nido's home dashboard brings household activity, pantry status, recipes, and recommendations into one view.",
+      "width": 1599,
+      "height": 766,
+      "source": {
+        "filename": "nido-home-dashboard.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 766
+      }
+    },
+    {
+      "id": "nido-landing-hero",
+      "file": "nido-landing-hero.png",
+      "alt": "Nido public landing page with a warm pantry background and calls to start or explore how the product works.",
+      "caption": "Nido introduces a shared home-management experience for pantry, recipes, tasks, and finances.",
+      "width": 1599,
+      "height": 699,
+      "source": {
+        "filename": "nido-landing-hero.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 699
+      }
+    }
+  ]
+}

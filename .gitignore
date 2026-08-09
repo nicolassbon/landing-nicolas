@@ -1,0 +1,22 @@
+# Astro
+node_modules/
+dist/
+.astro/
+
+# Local Pi runtime state
+.atl/
+.codegraph/
+
+# Python local environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Figma / OpenPencil
+*.fig

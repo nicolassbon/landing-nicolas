@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "project": "budgeting",
+  "images": [
+    {
+      "id": "dashboard-overview",
+      "file": "dashboard-overview.png",
+      "alt": "Panel de Budgeting con gasto mensual, categoría principal, presupuesto semanal y movimientos recientes",
+      "caption": "Una vista rápida del gasto mensual, la categoría destacada y el uso del presupuesto semanal",
+      "width": 1599,
+      "height": 772,
+      "source": {
+        "filename": "dashboard-overview.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 772
+      }
+    },
+    {
+      "id": "expense-draft-review",
+      "file": "expense-draft-review.png",
+      "alt": "Modal de Budgeting para revisar y confirmar un gasto con monto, categoría y descripción editables",
+      "caption": "Antes de guardar, la persona revisa y confirma los datos propuestos por la captura asistida",
+      "width": 1599,
+      "height": 772,
+      "source": {
+        "filename": "expense-draft-review.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 772
+      }
+    },
+    {
+      "id": "expense-history",
+      "file": "expense-history.png",
+      "alt": "Historial de Budgeting con quince registros, categorías, montos y acciones de edición",
+      "caption": "Registro cronológico de movimientos con categorías y edición disponible",
+      "width": 1599,
+      "height": 771,
+      "source": {
+        "filename": "expense-history.png",
+        "format": "PNG",
+        "width": 1599,
+        "height": 771
+      }
+    },
+    {
+      "id": "insights-overview",
+      "file": "insights-overview.png",
+      "alt": "Insights de Budgeting con resumen mensual, comparación contra el mes anterior y presupuesto semanal",
+      "caption": "Comparación mensual y seguimiento del presupuesto semanal con datos ficticios",
+      "width": 1598,
+      "height": 772,
+      "source": {
+        "filename": "insights-overview.png",
+        "format": "PNG",
+        "width": 1598,
+        "height": 772
+      }
+    }
+  ]
+}
