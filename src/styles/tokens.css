@@ -43,6 +43,14 @@ html[data-theme='dark'],
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
   --shadow-modal: var(--shadow-card);
   --color-action-subtle: var(--color-action-hover);
+  --shadow-btn-hover: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  /* Shared CTA Tokens - Catppuccin Mocha */
+  --color-cta-lavender: #b4befe;
+  --color-cta-lavender-hover: #cdd0ff;
+  --color-cta-lavender-ghost-border: rgba(180, 190, 254, 0.6);
+  --color-cta-lavender-ghost-fill: rgba(180, 190, 254, 0.25);
+  --color-cta-dark-text: #11111b;
 }
 
 /* Catppuccin Latte (Light Theme) */
@@ -66,4 +74,12 @@ html[data-theme='light'] {
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
   --shadow-modal: var(--shadow-card);
   --color-action-subtle: var(--color-action-hover);
+  --shadow-btn-hover: 0 4px 14px rgba(30, 102, 245, 0.2);
+
+  /* Shared CTA Tokens - Catppuccin Latte */
+  --color-cta-lavender: #7287fd;
+  --color-cta-lavender-hover: #1e66f5;
+  --color-cta-lavender-ghost-border: rgba(114, 135, 253, 0.55);
+  --color-cta-lavender-ghost-fill: rgba(114, 135, 253, 0.2);
+  --color-cta-dark-text: #ffffff;
 }

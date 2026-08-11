@@ -140,6 +140,7 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-sm);
   min-height: 44px;
   min-width: 44px;
   padding: 0.75rem 1.5rem;
@@ -147,51 +148,74 @@ button, input, select, textarea {
   font-weight: 600;
   font-size: 1rem;
   cursor: pointer;
-  border: 1px solid transparent;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  border: 2px solid transparent;
   text-decoration: none !important;
+  transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              background-color 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-hover);
 }
 
 .btn-primary {
-  background-color: var(--color-action);
-  color: var(--color-action-text);
+  background-color: var(--color-cta-lavender);
+  color: var(--color-cta-dark-text);
+  border-color: var(--color-cta-lavender);
 }
 
-.btn-primary:hover {
-  background-color: var(--color-action-hover);
-  color: var(--color-action-text);
-  border-color: var(--color-action-hover);
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-cta-lavender-hover);
+  color: var(--color-cta-dark-text);
+  border-color: var(--color-cta-lavender-hover);
 }
 
 .btn-primary:focus-visible,
 .btn-primary:active {
-  background-color: var(--color-action);
-  color: var(--color-action-text);
-  border-color: var(--color-action-hover);
+  background-color: var(--color-cta-lavender-hover);
+  color: var(--color-cta-dark-text);
+  border-color: var(--color-cta-lavender-hover);
 }
 
 .btn-secondary {
-  background-color: var(--color-surface);
+  background-color: transparent;
   color: var(--color-text);
-  border-color: var(--color-border);
+  border-color: var(--color-cta-lavender-ghost-border);
 }
 
-.btn-secondary:hover {
-  background-color: var(--color-surface-hover);
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-cta-lavender-ghost-fill);
   color: var(--color-text);
-  border-color: var(--color-action-hover);
+  border-color: var(--color-cta-lavender);
 }
 
 .btn-secondary:focus-visible,
 .btn-secondary:active {
-  background-color: var(--color-surface);
+  background-color: var(--color-cta-lavender-ghost-fill);
   color: var(--color-text);
-  border-color: var(--color-action-hover);
+  border-color: var(--color-cta-lavender);
 }
 
-.btn:disabled {
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn:disabled,
+.btn[disabled] {
   opacity: 0.6;
   cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn:disabled::before,
+.btn[disabled]::before {
+  transform: scaleX(0) !important;
 }
 
 /* Reduced motion overrides */
@@ -204,5 +228,8 @@ button, input, select, textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .btn:hover:not(:disabled) {
+    transform: none !important;
   }
 }
