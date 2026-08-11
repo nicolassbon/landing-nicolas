@@ -369,6 +369,17 @@
   overflow: hidden;
 }
 
+/* Dark mode subtle overlay for bright project thumbnails */
+html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
+:root:not([data-theme='light']) .project-image-wrapper.bright-thumbnail-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
 .project-image {
   width: 100%;
   height: 100%;

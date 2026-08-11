@@ -13,6 +13,7 @@ export interface ProjectItem {
   codeUrl?: string;
   demoLabel: string;
   codeLabel: string;
+  brightThumbnail?: boolean;
   image: {
     src: string;
     alt: string;

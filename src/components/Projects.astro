@@ -32,7 +32,7 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
       <div class="projects-grid" id="projects-slider">
         {content.projects.items.map((project, idx) => (
           <article class={`project-card ${idx === 0 ? 'active' : ''}`} data-index={idx}>
-            <div class="project-image-wrapper">
+            <div class={`project-image-wrapper ${project.brightThumbnail ? 'bright-thumbnail-overlay' : ''}`}>
               <img
                 src={projectImages[project.id].src}
                 alt={project.image.alt}
@@ -150,7 +150,7 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
         href="https://github.com/nicolassbon?tab=repositories"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-secondary more-projects-btn"
+        class="btn btn-tertiary more-projects-btn"
       >
         <span data-i18n="projects.moreProjectsCta">{content.projects.moreProjectsCta}</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

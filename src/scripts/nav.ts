@@ -30,6 +30,13 @@ export function initNav(): void {
     updateMenuToggleLabel();
   };
 
+  const menuBackdrop = document.getElementById('menu-backdrop');
+  if (menuBackdrop) {
+    menuBackdrop.addEventListener('click', () => {
+      closeMenu();
+    });
+  }
+
   menuToggle.addEventListener('click', (e) => {
     e.stopPropagation();
     const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';

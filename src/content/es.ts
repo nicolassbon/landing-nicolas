@@ -100,6 +100,7 @@ export const esContent: LandingContent = {
         demoUrl: 'https://github.com/nicolassbon/notification-hub',
         demoLabel: 'Ver demo',
         codeLabel: 'Código fuente',
+        brightThumbnail: true,
         image: {
           src: '/src/assets/projects/notification-hub/api-overview.png',
           alt: 'Diagrama de componentes y arquitectura de Notification Hub',

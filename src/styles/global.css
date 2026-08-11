@@ -201,6 +201,33 @@ button, input, select, textarea {
   border-color: var(--color-cta-lavender);
 }
 
+.btn-tertiary,
+.btn-tertiary-wide {
+  background-color: transparent;
+  color: var(--color-text);
+  border-color: var(--color-cta-lavender-ghost-border);
+  width: 100%;
+  max-width: 100%;
+  min-height: 52px;
+  border-radius: var(--radius-full);
+}
+
+.btn-tertiary:hover:not(:disabled),
+.btn-tertiary-wide:hover:not(:disabled) {
+  background-color: var(--color-cta-lavender-ghost-fill);
+  color: var(--color-text);
+  border-color: var(--color-cta-lavender);
+}
+
+.btn-tertiary:focus-visible,
+.btn-tertiary:active,
+.btn-tertiary-wide:focus-visible,
+.btn-tertiary-wide:active {
+  background-color: var(--color-cta-lavender-ghost-fill);
+  color: var(--color-text);
+  border-color: var(--color-cta-lavender);
+}
+
 .btn:active:not(:disabled) {
   transform: translateY(0);
   box-shadow: none;
