@@ -1,0 +1,140 @@
+---
+import type { LandingContent } from '../content/schema';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const formCopy = content.contact.form;
+const direct = content.contact.directChannels;
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="direct-channels contact-intro">
+        <h2 id="contact-heading" class="contact-channels-title">
+          <span data-i18n="contact.directChannels.title">{direct.title}</span>
+        </h2>
+        <p class="contact-intro-copy" data-i18n="contact.directChannels.description">{direct.description}</p>
+
+        <div class="contact-social-actions">
+          <a
+            href={`mailto:${direct.email}`}
+            class="channel-link"
+            aria-label={direct.emailLabel}
+            title={direct.emailLabel}
+            data-i18n-attr="aria-label:contact.directChannels.emailLabel;title:contact.directChannels.emailLabel"
+          >
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </a>
+
+          <a
+            href={direct.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-link"
+            aria-label={direct.linkedInLabel}
+            title={direct.linkedInLabel}
+            data-i18n-attr="aria-label:contact.directChannels.linkedInLabel;title:contact.directChannels.linkedInLabel"
+          >
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+
+          <a
+            href={direct.gitHub}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-link"
+            aria-label={direct.gitHubLabel}
+            title={direct.gitHubLabel}
+            data-i18n-attr="aria-label:contact.directChannels.gitHubLabel;title:contact.directChannels.gitHubLabel"
+          >
+            <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-panel">
+        <div id="form-status-success" class="status-message status-success" role="status" aria-live="polite" hidden>
+          <span data-i18n="contact.form.successMessage">{formCopy.successMessage}</span>
+        </div>
+        <div id="form-status-error" class="status-message status-error" role="alert" aria-live="assertive" hidden>
+          <span data-i18n="contact.form.errorMessage">{formCopy.errorMessage}</span>
+        </div>
+        <div id="form-status-bot" class="status-message status-error" role="alert" aria-live="assertive" hidden>
+          <span data-i18n="contact.form.botStateMessage">{formCopy.botStateMessage}</span>
+        </div>
+
+        <form
+          id="contact-form"
+          name="contact"
+          method="POST"
+          action={formCopy.successAction}
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          data-locale={content.locale}
+          data-i18n-attr="action:contact.form.successAction;data-locale:locale"
+          aria-labelledby="contact-heading"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p style="display: none;">
+            <label>Don't fill this out: <input name="bot-field" /></label>
+          </p>
+
+          <div class="contact-form-fields">
+            <div class="form-group">
+              <label for="field-name" class="form-label"><span data-i18n="contact.form.nameLabel">{formCopy.nameLabel}</span> <span aria-hidden="true">*</span></label>
+              <input type="text" id="field-name" name="name" required autocomplete="name" class="form-input" />
+              <span id="error-name" class="field-error" role="alert" data-i18n="contact.form.validation.name" hidden></span>
+            </div>
+
+            <div class="form-group">
+              <label for="field-email" class="form-label"><span data-i18n="contact.form.emailLabel">{formCopy.emailLabel}</span> <span aria-hidden="true">*</span></label>
+              <input type="email" id="field-email" name="email" required autocomplete="email" class="form-input" />
+              <span id="error-email" class="field-error" role="alert" data-i18n="contact.form.validation.email" hidden></span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="field-subject" class="form-label"><span data-i18n="contact.form.subjectLabel">{formCopy.subjectLabel}</span> <span aria-hidden="true">*</span></label>
+              <input type="text" id="field-subject" name="subject" required autocomplete="off" class="form-input" />
+              <span id="error-subject" class="field-error" role="alert" data-i18n="contact.form.validation.subject" hidden></span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="field-message" class="form-label"><span data-i18n="contact.form.messageLabel">{formCopy.messageLabel}</span> <span aria-hidden="true">*</span></label>
+              <textarea id="field-message" name="message" required autocomplete="off" class="form-textarea"></textarea>
+              <span id="error-message" class="field-error" role="alert" data-i18n="contact.form.validation.message" hidden></span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary contact-submit"
+            data-submit-label={formCopy.submitButton}
+            data-submitting-label={formCopy.submittingButton}
+            data-i18n="contact.form.submitButton"
+            data-i18n-attr="data-submit-label:contact.form.submitButton;data-submitting-label:contact.form.submittingButton"
+          >
+            {formCopy.submitButton}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from '../scripts/contact';
+  initContactForm();
+</script>

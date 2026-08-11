@@ -1,0 +1,35 @@
+---
+import type { LandingContent } from '../content/schema';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const currentLocale = content.locale;
+---
+
+<div class="language-switch" role="group" aria-label={content.nav.languageSwitchLabel} data-i18n-attr="aria-label:nav.languageSwitchLabel">
+  <a
+    href="#"
+    class:list={['lang-option', currentLocale === 'es' ? 'lang-current' : 'lang-switch']}
+    data-locale-option="es"
+    aria-current={currentLocale === 'es' ? 'page' : undefined}
+  >
+    ES
+  </a>
+  <span class="lang-separator" aria-hidden="true">/</span>
+  <a
+    href="#"
+    class:list={['lang-option', currentLocale === 'en' ? 'lang-current' : 'lang-switch']}
+    data-locale-option="en"
+    aria-current={currentLocale === 'en' ? 'page' : undefined}
+  >
+    EN
+  </a>
+</div>
+
+<script>
+  import { initI18n } from '../scripts/i18n';
+  initI18n();
+</script>

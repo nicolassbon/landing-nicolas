@@ -1,0 +1,23 @@
+---
+import LandingLayout from '../layouts/LandingLayout.astro';
+import { esContent } from '../content/es';
+---
+
+<LandingLayout content={esContent} noindex={true}>
+  <main id="main-content" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1.5rem; text-align: center;">
+    <h1 style="font-family: var(--font-heading); font-size: 5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-text); line-height: 1;" data-i18n="statusPage.notFoundTitle">
+      {esContent.statusPage.notFoundTitle}
+    </h1>
+    <p style="font-family: var(--font-body); font-size: 1.25rem; font-weight: 400; margin-bottom: 2.5rem; color: var(--color-muted);" data-i18n="statusPage.notFoundMessage">
+      {esContent.statusPage.notFoundMessage}
+    </p>
+    <a href="/" class="btn btn-primary" data-i18n="statusPage.backToHome">
+      {esContent.statusPage.backToHome}
+    </a>
+  </main>
+</LandingLayout>
+
+<script>
+  import { initI18n } from '../scripts/i18n';
+  initI18n();
+</script>

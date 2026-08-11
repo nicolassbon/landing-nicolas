@@ -1,0 +1,159 @@
+---
+import type { LandingContent } from '../content/schema';
+import nidoImage from '../assets/projects/nido/nido-landing-hero.png';
+import budgetingImage from '../assets/projects/budgeting/dashboard-overview.png';
+import notificationHubImage from '../assets/projects/notification-hub/api-overview.png';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const projectImages = { nido: nidoImage, budgeting: budgetingImage, notificationHub: notificationHubImage };
+---
+
+<section class="section" id="projects">
+  <div class="container">
+    <h2 class="section-headline" data-i18n="projects.headline">{content.projects.headline}</h2>
+
+    <div class="projects-carousel-container">
+      <button
+        id="project-prev-btn"
+        class="carousel-side-arrow arrow-left"
+        type="button"
+        aria-label={content.projects.mobileControls.prev}
+        data-i18n-attr="aria-label:projects.mobileControls.prev"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="projects-grid" id="projects-slider">
+        {content.projects.items.map((project, idx) => (
+          <article class={`project-card ${idx === 0 ? 'active' : ''}`} data-index={idx}>
+            <div class="project-image-wrapper">
+              <img
+                src={projectImages[project.id].src}
+                alt={project.image.alt}
+                data-i18n-attr={`alt:projects.items.${idx}.image.alt`}
+                class="project-image"
+                loading="lazy"
+                width="1599"
+                height="772"
+              />
+              <div class="project-overlay">
+                {project.codeUrl && (
+                  <a
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-icon-btn github-btn"
+                    aria-label={project.codeLabel}
+                    title={project.codeLabel}
+                    data-i18n-attr={`aria-label:projects.items.${idx}.codeLabel;title:projects.items.${idx}.codeLabel`}
+                  >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                  </a>
+                )}
+                {project.demoUrl && project.demoUrl !== project.codeUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="overlay-icon-btn demo-btn"
+                    aria-label={project.demoLabel}
+                    title={project.demoLabel}
+                    data-i18n-attr={`aria-label:projects.items.${idx}.demoLabel;title:projects.items.${idx}.demoLabel`}
+                  >
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                  </a>
+                )}
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-header">
+                <h3 class="project-title" data-i18n={`projects.items.${idx}.title`}>{project.title}</h3>
+                <span class="project-dates" data-i18n={`projects.items.${idx}.dates`}>{project.dates}</span>
+              </div>
+
+              <p class="project-description" data-i18n={`projects.items.${idx}.description`}>{project.description}</p>
+
+              <div class="project-tech">
+                {project.technologies.map((tech, techIdx) => (
+                  <span class="tech-chip" data-i18n={`projects.items.${idx}.technologies.${techIdx}`}>{tech}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <button
+        id="project-next-btn"
+        class="carousel-side-arrow arrow-right"
+        type="button"
+        aria-label={content.projects.mobileControls.next}
+        data-i18n-attr="aria-label:projects.mobileControls.next"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dots & Position Indicator -->
+    <div class="carousel-dots-wrapper">
+      <div class="carousel-dots" id="project-dots">
+        {content.projects.items.map((project, idx) => (
+          <button
+            type="button"
+            class={`dot ${idx === 0 ? 'active' : ''}`}
+            data-dot-index={idx}
+            data-label-format={content.projects.mobileControls.projectLabel}
+            data-i18n-attr="data-label-format:projects.mobileControls.projectLabel"
+            aria-label={content.projects.mobileControls.projectLabel
+              .replace('{number}', String(idx + 1))
+              .replace('{title}', project.title)}
+            aria-current={idx === 0 ? 'true' : undefined}
+          ></button>
+        ))}
+      </div>
+      <span
+        id="project-position-indicator"
+        class="position-indicator"
+        data-format={content.projects.mobileControls.positionFormat}
+        data-i18n-attr="data-format:projects.mobileControls.positionFormat"
+        style="display: none;"
+      >
+        {content.projects.mobileControls.positionFormat
+          .replace('{current}', '1')
+          .replace('{total}', String(content.projects.items.length))}
+      </span>
+    </div>
+
+    <div class="more-projects-wrapper">
+      <a
+        href="https://github.com/nicolassbon?tab=repositories"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="more-projects-btn"
+      >
+        <span data-i18n="projects.moreProjectsCta">{content.projects.moreProjectsCta}</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initMobileProjects } from '../scripts/projects';
+  initMobileProjects();
+</script>

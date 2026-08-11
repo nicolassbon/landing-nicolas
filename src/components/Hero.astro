@@ -1,0 +1,46 @@
+---
+import type { LandingContent } from '../content/schema';
+import { Image } from 'astro:assets';
+import pixelArt from '../assets/foto-perfil-pixelart.png';
+import TechMarquee from './TechMarquee.astro';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+
+---
+
+<section class="section hero-section" id="hero">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-content">
+        <h1 class="hero-intro" data-i18n="hero.intro">{content.hero.intro}</h1>
+        <p class="hero-role" data-i18n="hero.title">{content.hero.title}</p>
+        <p class="hero-value" data-i18n="hero.valueProposition">{content.hero.valueProposition}</p>
+        <div class="hero-actions">
+          <a href="/#projects" class="btn btn-primary" data-i18n="hero.primaryCta">{content.hero.primaryCta}</a>
+          <a href="/#contact" class="btn btn-secondary" data-i18n="hero.secondaryCta">{content.hero.secondaryCta}</a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <Image
+          src={pixelArt}
+          alt={content.hero.imageAlt}
+          data-i18n-attr="alt:hero.imageAlt"
+          class="hero-image"
+          width={1024}
+          height={1536}
+          widths={[160, 176, 192, 208, 320, 400, 512, 768, 1024]}
+          sizes="(max-width: 400px) 52vw, (max-width: 767px) 208px, 400px"
+          format="png"
+          priority
+        />
+      </figure>
+    </div>
+
+    <TechMarquee content={content} />
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import type { LandingContent } from '../content/schema';
+import { buildMetadata } from '../lib/metadata';
+
+interface Props {
+  content: LandingContent;
+  pathname: string;
+  noindex?: boolean;
+}
+
+const { content, pathname, noindex = false } = Astro.props;
+const siteUrl = Astro.site ? Astro.site.toString() : 'https://nicolasbon.dev';
+const meta = buildMetadata({ siteUrl, content, pathname, noindex });
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Canonical & Title -->
+<title data-i18n="metaTitle">{meta.title}</title>
+<meta name="description" content={meta.description} data-i18n-attr="content:metaDescription" />
+<link rel="canonical" href={meta.canonicalUrl} />
+
+<!-- Robots -->
+{meta.noindex && <meta name="robots" content="noindex, follow" />}
+
+<!-- Reciprocal HrefLangs -->
+{meta.hrefLangs.map((link) => (
+  <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+))}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={meta.ogUrl} />
+<meta property="og:title" content={meta.ogTitle} data-i18n-attr="content:metaTitle" />
+<meta property="og:description" content={meta.ogDescription} data-i18n-attr="content:metaDescription" />
+<meta property="og:locale" content={meta.ogLocale} data-i18n-attr="content:ogLocale" />
+
+<!-- Theme anti-FOUC early script -->
+<script is:inline>
+  (function () {
+    try {
+      var storedTheme = localStorage.getItem('theme');
+      var theme = 'dark';
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        theme = storedTheme;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        theme = 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      var color = theme === 'dark' ? '#1e1e2e' : '#eff1f5';
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', color);
+      } else {
+        var meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        meta.content = color;
+        document.head.appendChild(meta);
+      }
+    } catch (e) {}
+  })();
+</script>

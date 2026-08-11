@@ -1,0 +1,53 @@
+---
+import type { LandingContent } from '../content/schema';
+import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-container">
+    <div class="header-controls">
+      <ThemeToggle content={content} />
+      <LanguageSwitch content={content} />
+    </div>
+
+    <button
+      type="button"
+      id="menu-toggle"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label={content.nav.menuToggleLabel}
+      data-i18n-attr="aria-label:nav.menuToggleLabel"
+    >
+      <span class="hamburger-icon" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </span>
+    </button>
+
+    <nav
+      id="primary-navigation"
+      class="site-nav"
+      aria-label={content.nav.mainNavigationLabel}
+      data-i18n-attr="aria-label:nav.mainNavigationLabel"
+    >
+      <a href="/#hero" class="nav-link" data-i18n="nav.home">{content.nav.home}</a>
+      <a href="/#projects" class="nav-link" data-i18n="nav.projects">{content.nav.projects}</a>
+      <a href="/#about" class="nav-link" data-i18n="nav.about">{content.nav.about}</a>
+      <a href="/#contact" class="nav-link" data-i18n="nav.contact">{content.nav.contact}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initNav } from '../scripts/nav';
+  initNav();
+</script>

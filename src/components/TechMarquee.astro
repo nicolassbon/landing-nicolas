@@ -1,0 +1,111 @@
+---
+import type { LandingContent } from '../content/schema';
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  content: LandingContent;
+}
+
+interface MarqueeTech {
+  label: string;
+  iconSrc?: string;
+  techIconName?: string;
+  href?: string;
+}
+
+const ORACLE_CREDENTIAL_URL =
+  'https://catalog-education.oracle.com/pls/certview/sharebadge?id=74D8C273189B018BFD3928664985DF81126B95BD8889375DEB25D80BE1ACCA8C';
+
+// Icons reused verbatim from https://github.com/Gothsec/Astro-portfolio (public/svg)
+// for the technologies that overlap with our stack; the rest fall back to TechIcon.
+const technologies: MarqueeTech[] = [
+  { label: 'Java', techIconName: 'Java' },
+  { label: 'Spring Boot', techIconName: 'Spring Boot' },
+  { label: 'TypeScript', iconSrc: '/svg/typeScript.svg' },
+  { label: 'Node.js', iconSrc: '/svg/nodejs.svg' },
+  { label: 'MySQL', iconSrc: '/svg/mysql.svg' },
+  { label: 'REST APIs', techIconName: 'API REST' },
+  { label: 'Astro', iconSrc: '/svg/astro.svg' },
+  { label: 'HTML5', iconSrc: '/svg/HTML5.svg' },
+  { label: 'CSS3', iconSrc: '/svg/CSS3.svg' },
+  { label: 'JavaScript', iconSrc: '/svg/javaScript.svg' },
+  { label: 'Git', iconSrc: '/svg/git.svg' },
+  { label: 'Docker', techIconName: 'Docker' },
+  // Easter egg: this one links to the verifiable Oracle credential on click.
+  { label: 'Cloud (OCI)', techIconName: 'Cloud OCI', href: ORACLE_CREDENTIAL_URL },
+];
+
+const track = [...technologies, ...technologies];
+const { content } = Astro.props;
+---
+
+<div class="tech-marquee">
+  <p class="sr-only">
+    <span data-i18n="hero.techMarquee.technologiesLabel">{content.hero.techMarquee.technologiesLabel}</span>
+    {' '}{technologies.map((tech) => tech.label).join(', ')}.
+    <a
+      href={ORACLE_CREDENTIAL_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={content.hero.techMarquee.credentialTitle}
+      data-i18n="hero.techMarquee.credentialLabel"
+      data-i18n-attr="title:hero.techMarquee.credentialTitle"
+    >
+      {content.hero.techMarquee.credentialLabel}
+    </a>
+  </p>
+
+  <div class="tech-marquee-track" aria-hidden="true">
+    {track.map((tech, index) => (
+      tech.href ? (
+        <a
+          class="tech-marquee-item tech-marquee-item--link"
+          href={tech.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="-1"
+          title={content.hero.techMarquee.credentialTitle}
+          data-i18n-attr="title:hero.techMarquee.credentialTitle"
+        >
+          <span class="tech-marquee-icon">
+            <TechIcon name={tech.techIconName ?? tech.label} />
+          </span>
+          <span class="tech-marquee-label">{tech.label}</span>
+          <span class="tech-marquee-click-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h1" />
+              <path d="M12 3v1" />
+              <path d="M5.6 5.6l.7 .7" />
+              <path d="M18.4 5.6l-.7 .7" />
+              <path d="M5.6 18.4l.7 -.7" />
+              <path d="M12 12l9 3l-4 2l-2 4l-3 -9" />
+            </svg>
+          </span>
+        </a>
+      ) : (
+        <span class="tech-marquee-item">
+          <span class="tech-marquee-icon">
+            {tech.iconSrc ? (
+              <img
+                src={tech.iconSrc}
+                alt=""
+                width="28"
+                height="28"
+                loading={index < technologies.length ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            ) : (
+              <TechIcon name={tech.techIconName ?? tech.label} />
+            )}
+          </span>
+          <span class="tech-marquee-label">{tech.label}</span>
+        </span>
+      )
+    ))}
+  </div>
+</div>
+
+<script>
+  import { initTechMarqueeEasterEgg } from '../scripts/tech-marquee';
+  initTechMarqueeEasterEgg();
+</script>

@@ -1,0 +1,26 @@
+---
+import type { LandingContent } from '../content/schema';
+import BaseHead from '../components/BaseHead.astro';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/components.css';
+import '../styles/responsive.css';
+
+interface Props {
+  content: LandingContent;
+  noindex?: boolean;
+}
+
+const { content, noindex = false } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={content.langTag} data-locale={content.locale} data-theme="dark">
+  <head>
+    <BaseHead content={content} pathname={Astro.url.pathname} noindex={noindex} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link" data-i18n="nav.skipToContent">{content.nav.skipToContent}</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,77 @@
+---
+import type { LandingContent } from '../content/schema';
+
+interface Props {
+  content: LandingContent;
+}
+
+const { content } = Astro.props;
+const { cv } = content.about;
+
+const stepIcons = [
+  // 01: Listen & Plan (Chat / Requirements)
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
+  // 02: Design Experience (Wireframe / Layout)
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>`,
+  // 03: Build Solution (Code / Development)
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+  // 04: Test & Launch (Rocket / Deployment)
+  `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.71 1.26-1.55 1.63-2.47a11.1 11.1 0 0 0 7.87-7.87C17.92 8.26 17.08 7.71 16.37 7c-1.26-1.5-5-2-5-2s-.5 3.74-2 5c-.71.71-1.55 1.26-2.47 1.63a11.1 11.1 0 0 0-2.4 4.87z"></path><path d="M15 9l-6 6"></path></svg>`
+];
+---
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-intro">
+      <h2 class="section-headline" data-i18n="about.headline">{content.about.headline}</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p data-i18n="about.copy">{content.about.copy}</p>
+        </div>
+      </div>
+      <a
+        href={cv.downloadUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary about-cv-cta"
+        data-i18n="about.cv.downloadCta"
+        data-i18n-attr="href:about.cv.downloadUrl"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+          <path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z" />
+        </svg>
+        {cv.downloadCta}
+      </a>
+    </div>
+
+    <div class="about-process-wrapper">
+      <div class="about-process-header">
+        <h3 class="about-process-headline" data-i18n="process.headline">{content.process.headline}</h3>
+        <p class="about-process-subheadline" data-i18n="process.subheadline">{content.process.subheadline}</p>
+      </div>
+
+      <div class="process-grid">
+        {content.process.steps.map((step, idx) => (
+          <div class="process-card">
+            <div class="process-card-header">
+              <div class="process-badge">
+                <span class="process-icon" set:html={stepIcons[idx]} />
+              </div>
+              <span class="process-number" data-i18n={`process.steps.${idx}.number`}>{step.number}</span>
+            </div>
+            <h4 class="process-title" data-i18n={`process.steps.${idx}.title`}>{step.title}</h4>
+            <p class="process-desc" data-i18n={`process.steps.${idx}.description`}>{step.description}</p>
+            {step.tags && step.tags.length > 0 && (
+              <p class="process-tags">
+                {step.tags.map((tag, tagIdx) => (
+                  <span class="process-tag" data-i18n={`process.steps.${idx}.tags.${tagIdx}`}>{tag}</span>
+                ))}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
