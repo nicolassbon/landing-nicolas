@@ -26,6 +26,7 @@ html[data-theme='dark'],
 :root:not([data-theme='light']) {
   --color-bg: #1e1e2e;
   --color-surface: #262738;
+  --color-surface-secondary: var(--color-surface);
   --color-surface-hover: #313244;
   --color-text: #cdd6f4;
   --color-muted: #a6adc8;
@@ -56,15 +57,16 @@ html[data-theme='dark'],
 /* Catppuccin Latte (Light Theme) */
 html[data-theme='light'] {
   --color-bg: #eff1f5;
-  --color-surface: #e6e9ef;
-  --color-surface-hover: #ccd0da;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8f9fc;
+  --color-surface-hover: #e6e9ef;
   --color-text: #4c4f69;
-  --color-muted: #6c6f85;
+  --color-muted: #5c5f77;
   --color-action: #1e66f5;
-  --color-action-hover: #7287fd;
+  --color-action-hover: #1c5edb;
   --color-action-text: #ffffff;
   --color-focus: #dc8a78;
-  --color-border: #bcc0cc;
+  --color-border: #acb0be;
   --color-success: #40a02b;
   --color-warning: #df8e1d;
   --color-error: #d20f39;
@@ -77,9 +79,9 @@ html[data-theme='light'] {
   --shadow-btn-hover: 0 4px 14px rgba(30, 102, 245, 0.2);
 
   /* Shared CTA Tokens - Catppuccin Latte */
-  --color-cta-lavender: #7287fd;
-  --color-cta-lavender-hover: #1e66f5;
-  --color-cta-lavender-ghost-border: rgba(114, 135, 253, 0.55);
-  --color-cta-lavender-ghost-fill: rgba(114, 135, 253, 0.2);
+  --color-cta-lavender: #1e66f5;
+  --color-cta-lavender-hover: #1c5edb;
+  --color-cta-lavender-ghost-border: rgba(30, 102, 245, 0.55);
+  --color-cta-lavender-ghost-fill: rgba(30, 102, 245, 0.12);
   --color-cta-dark-text: #ffffff;
 }
