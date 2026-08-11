@@ -19,6 +19,7 @@ export const esContent: LandingContent = {
     languageSwitchLabel: 'Cambiar idioma',
     mainNavigationLabel: 'Navegación principal',
     menuToggleLabel: 'Abrir menú de navegación',
+    menuToggleCloseLabel: 'Cerrar menú de navegación',
   },
 
   hero: {
@@ -45,6 +46,7 @@ export const esContent: LandingContent = {
       next: 'Siguiente',
       positionFormat: '{current} de {total}',
       projectLabel: 'Ver proyecto {number}: {title}',
+      statusFormat: '{title}, proyecto {current} de {total}',
     },
     items: [
       {

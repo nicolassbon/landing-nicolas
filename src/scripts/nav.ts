@@ -1,3 +1,13 @@
+export function updateMenuToggleLabel(): void {
+  const menuToggle = document.getElementById('menu-toggle');
+  if (!menuToggle) return;
+  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+  const label = menuToggle.getAttribute(isExpanded ? 'data-label-close' : 'data-label-open');
+  if (label) {
+    menuToggle.setAttribute('aria-label', label);
+  }
+}
+
 export function initNav(): void {
   const menuToggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('primary-navigation');
@@ -11,11 +21,13 @@ export function initNav(): void {
     menuToggle.setAttribute('aria-expanded', 'false');
     header.classList.remove('nav-open');
     document.body.classList.remove('nav-lock-scroll');
+    updateMenuToggleLabel();
   };
 
   const openMenu = () => {
     menuToggle.setAttribute('aria-expanded', 'true');
     header.classList.add('nav-open');
+    updateMenuToggleLabel();
   };
 
   menuToggle.addEventListener('click', (e) => {

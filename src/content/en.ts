@@ -19,6 +19,7 @@ export const enContent: LandingContent = {
     languageSwitchLabel: 'Change language',
     mainNavigationLabel: 'Main navigation',
     menuToggleLabel: 'Open navigation menu',
+    menuToggleCloseLabel: 'Close navigation menu',
   },
 
   hero: {
@@ -45,6 +46,7 @@ export const enContent: LandingContent = {
       next: 'Next',
       positionFormat: '{current} of {total}',
       projectLabel: 'View project {number}: {title}',
+      statusFormat: '{title}, project {current} of {total}',
     },
     items: [
       {

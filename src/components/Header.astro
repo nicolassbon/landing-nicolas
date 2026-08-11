@@ -24,7 +24,9 @@ const { content } = Astro.props;
       aria-expanded="false"
       aria-controls="primary-navigation"
       aria-label={content.nav.menuToggleLabel}
-      data-i18n-attr="aria-label:nav.menuToggleLabel"
+      data-label-open={content.nav.menuToggleLabel}
+      data-label-close={content.nav.menuToggleCloseLabel}
+      data-i18n-attr="data-label-open:nav.menuToggleLabel;data-label-close:nav.menuToggleCloseLabel"
     >
       <span class="hamburger-icon" aria-hidden="true">
         <span class="bar"></span>

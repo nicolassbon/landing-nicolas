@@ -6,19 +6,28 @@ export function initMobileProjects(): void {
   const indicator = document.getElementById('project-position-indicator');
   const dotsContainer = document.getElementById('project-dots');
 
-  // Blur overlay icon links on click so focus isn't retained when returning from external tabs
-  document.querySelectorAll<HTMLElement>('.overlay-icon-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.blur();
-    });
-  });
-
   if (!cards.length || !prevBtn || !nextBtn) return;
   if (prevBtn.dataset.initialized === 'true') return;
   prevBtn.dataset.initialized = 'true';
 
   let currentIndex = 0;
   const total = cards.length;
+
+  const statusEl = document.getElementById('project-carousel-status');
+
+  function announceProject(): void {
+    if (!statusEl) return;
+    const activeCard = cards[currentIndex];
+    if (!activeCard) return;
+    const titleEl = activeCard.querySelector('.project-title');
+    const title = titleEl?.textContent?.trim() || '';
+    const formatPattern = statusEl.getAttribute('data-format') || '{title}, {current} de {total}';
+
+    statusEl.textContent = formatPattern
+      .replace('{title}', title)
+      .replace('{current}', (currentIndex + 1).toString())
+      .replace('{total}', total.toString());
+  }
 
   function isMobile(): boolean {
     return window.innerWidth <= 900;
@@ -73,11 +82,13 @@ export function initMobileProjects(): void {
   prevBtn.addEventListener('click', () => {
     currentIndex = (currentIndex - 1 + total) % total;
     updateCards();
+    announceProject();
   });
 
   nextBtn.addEventListener('click', () => {
     currentIndex = (currentIndex + 1) % total;
     updateCards();
+    announceProject();
   });
 
   if (dotsContainer) {
@@ -88,6 +99,7 @@ export function initMobileProjects(): void {
         if (!isNaN(index) && index >= 0 && index < total) {
           currentIndex = index;
           updateCards();
+          announceProject();
         }
       });
     });
@@ -110,9 +122,11 @@ export function initMobileProjects(): void {
       if (swipeDistance > threshold) {
         currentIndex = (currentIndex + 1) % total;
         updateCards();
+        announceProject();
       } else if (swipeDistance < -threshold) {
         currentIndex = (currentIndex - 1 + total) % total;
         updateCards();
+        announceProject();
       }
     }, { passive: true });
   }

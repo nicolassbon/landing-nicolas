@@ -46,6 +46,7 @@ export interface LandingContent {
     languageSwitchLabel: string;
     mainNavigationLabel: string;
     menuToggleLabel: string;
+    menuToggleCloseLabel: string;
   };
 
   hero: {
@@ -72,6 +73,7 @@ export interface LandingContent {
       next: string;
       positionFormat: string;
       projectLabel: string;
+      statusFormat: string;
     };
     items: ProjectItem[];
   };

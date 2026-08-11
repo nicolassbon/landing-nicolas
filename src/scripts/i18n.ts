@@ -1,5 +1,6 @@
 import { enContent, esContent } from '../content';
 import type { LandingContent, SupportedLocale } from '../content/schema';
+import { updateMenuToggleLabel } from './nav';
 
 const contentByLocale: Record<SupportedLocale, LandingContent> = {
   es: esContent,
@@ -15,6 +16,8 @@ const ALLOWED_ATTRIBUTES = new Set([
   'data-label-format',
   'data-label-dark',
   'data-label-light',
+  'data-label-open',
+  'data-label-close',
   'data-locale',
   'href',
   'title',
@@ -133,6 +136,7 @@ export function setLocale(locale: SupportedLocale, persist = true): void {
   root.dataset.locale = locale;
   updateLanguageControls(locale);
   updateThemeToggleLabel();
+  updateMenuToggleLabel();
   updateProjectPosition();
 
   const submitButton = document.querySelector<HTMLButtonElement>('#contact-form button[type="submit"]');

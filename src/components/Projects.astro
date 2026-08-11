@@ -109,6 +109,14 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
 
     <!-- Mobile Dots & Position Indicator -->
     <div class="carousel-dots-wrapper">
+      <div
+        id="project-carousel-status"
+        class="sr-only visually-hidden"
+        aria-live="polite"
+        aria-atomic="true"
+        data-format={content.projects.mobileControls.statusFormat}
+        data-i18n-attr="data-format:projects.mobileControls.statusFormat"
+      ></div>
       <div class="carousel-dots" id="project-dots">
         {content.projects.items.map((project, idx) => (
           <button

@@ -15,8 +15,10 @@
     top: 38%;
     transform: translateY(-50%);
     z-index: 10;
-    width: 36px;
+    width: 44px;
     height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     background: transparent;
     border: none;
     border-radius: 0;
@@ -102,9 +104,11 @@
 
   .dot {
     position: relative;
-    width: 24px;
-    height: 24px;
-    margin-inline: -8px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline: -18px;
     border-radius: var(--radius-full);
     background: transparent;
     border: 0;
@@ -125,7 +129,7 @@
   }
 
   .dot.active {
-    margin-inline: -1px;
+    margin-inline: -11px;
   }
 
   .dot.active::after {
@@ -229,7 +233,7 @@
   }
 
   .site-header.nav-open .nav-link:hover,
-  .site-header.nav-open .nav-link:focus {
+  .site-header.nav-open .nav-link:focus-visible {
     background-color: var(--color-surface);
     color: var(--color-text);
   }
@@ -283,5 +287,124 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-md);
+  }
+}
+
+/* Touch browsers can retain :hover after a tap. Keep pointer-specific feedback
+   on fine-pointer devices, while mobile controls return to their resting state. */
+@media (max-width: 768px) and (hover: none) {
+  a:hover {
+    color: var(--color-action);
+    text-decoration: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-cta-lavender);
+    border-color: var(--color-cta-lavender);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: transparent;
+    border-color: var(--color-cta-lavender-ghost-border);
+  }
+
+  .nav-link:hover {
+    color: var(--color-muted);
+  }
+
+  .nav-link:hover::after {
+    width: 0;
+    opacity: 0;
+  }
+
+  .nav-link.active:hover,
+  .nav-link.active:hover::after {
+    color: var(--color-action);
+  }
+
+  .nav-link.active:hover::after {
+    width: calc(100% - 1.25rem);
+    opacity: 1;
+  }
+
+  .site-header.nav-open .nav-link:hover {
+    background-color: transparent;
+    color: var(--color-muted);
+  }
+
+  .menu-toggle:hover,
+  .icon-btn:hover {
+    background: transparent;
+  }
+
+  .icon-btn:hover,
+  .lang-switch:hover {
+    color: var(--color-text);
+    text-decoration: none !important;
+  }
+
+  .project-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .project-card:hover .project-image {
+    transform: none;
+  }
+
+  .project-card:hover .project-overlay {
+    opacity: 0;
+  }
+
+  .overlay-icon-btn:hover {
+    transform: none;
+  }
+
+  .overlay-icon-btn.github-btn:hover {
+    background: #181825;
+    color: #cdd6f4;
+    border-color: var(--color-border);
+  }
+
+  .overlay-icon-btn.demo-btn:hover {
+    background: #ffffff;
+    color: #11111b;
+  }
+
+  .tech-marquee-item:hover .tech-marquee-icon {
+    transform: none;
+  }
+
+  .tech-marquee-item:hover .tech-marquee-label,
+  .tech-marquee-item--link:hover .tech-marquee-label {
+    color: var(--color-muted);
+  }
+
+  .tech-marquee-item--link:hover .tech-marquee-click-hint {
+    opacity: 0;
+    transform: scale(0.85) rotate(-8deg);
+  }
+
+  .tech-marquee-item--link:hover {
+    animation: tech-marquee-breathe 2.8s ease-in-out infinite;
+  }
+
+  .channel-link:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border);
+    color: var(--color-action);
+    transform: none;
+  }
+
+  .footer-social-link:hover {
+    border-color: var(--color-border);
+    background: transparent;
+    color: var(--color-muted);
+    transform: none;
   }
 }

@@ -77,7 +77,8 @@ button, input, select, textarea {
 }
 
 /* Visually hidden but accessible to assistive tech */
-.sr-only {
+.sr-only,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

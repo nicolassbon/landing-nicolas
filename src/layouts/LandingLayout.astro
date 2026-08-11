@@ -22,5 +22,10 @@ const { content, noindex = false } = Astro.props;
   <body>
     <a href="#main-content" class="skip-link" data-i18n="nav.skipToContent">{content.nav.skipToContent}</a>
     <slot />
+
+    <script>
+      import { initPointerLinkBlur } from '../scripts/link-blur';
+      initPointerLinkBlur();
+    </script>
   </body>
 </html>
