@@ -16,16 +16,16 @@ const { content } = Astro.props;
   <div class="container">
     <div class="hero-layout">
       <div class="hero-content">
-        <h1 class="hero-intro" data-i18n="hero.intro">{content.hero.intro}</h1>
-        <p class="hero-role" data-i18n="hero.title">{content.hero.title}</p>
-        <p class="hero-value" data-i18n="hero.valueProposition">{content.hero.valueProposition}</p>
-        <div class="hero-actions">
+        <h1 class="hero-intro" data-i18n="hero.intro" data-reveal="rise-sm" data-reveal-delay="100">{content.hero.intro}</h1>
+        <p class="hero-role" data-i18n="hero.title" data-reveal="rise-md" data-reveal-delay="300">{content.hero.title}</p>
+        <p class="hero-value" data-i18n="hero.valueProposition" data-reveal="rise-sm" data-reveal-delay="500">{content.hero.valueProposition}</p>
+        <div class="hero-actions" data-reveal="rise-sm" data-reveal-delay="700">
           <a href="/#projects" class="btn btn-primary" data-i18n="hero.primaryCta">{content.hero.primaryCta}</a>
           <a href="/#contact" class="btn btn-secondary" data-i18n="hero.secondaryCta">{content.hero.secondaryCta}</a>
         </div>
       </div>
 
-      <figure class="hero-visual">
+      <figure class="hero-visual" data-reveal="scale-soft" data-reveal-delay="500">
         <Image
           src={pixelArt}
           alt={content.hero.imageAlt}

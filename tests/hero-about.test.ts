@@ -76,9 +76,9 @@ function paethPredictor(left: number, above: number, upperLeft: number) {
 describe('Hero/About visual contract', () => {
   it('keeps one bilingual identity with the approved native actions', () => {
     expect(esContent.hero.primaryCta).toBe('Ver proyectos');
-    expect(esContent.hero.secondaryCta).toBe('Contactarme');
+    expect(esContent.hero.secondaryCta).toBe('Hablemos');
     expect(enContent.hero.primaryCta).toBe('View projects');
-    expect(enContent.hero.secondaryCta).toBe('Contact me');
+    expect(enContent.hero.secondaryCta).toBe('Get in Touch');
     expect(heroSource).toContain('href="/#projects"');
     expect(heroSource).toContain('href="/#contact"');
     expect(heroSource).not.toMatch(/companiesPath|clientsPath|path-card|path-badge|browser|terminal|editor|badge/i);

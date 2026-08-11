@@ -260,4 +260,19 @@ button, input, select, textarea {
   .btn:hover:not(:disabled) {
     transform: none !important;
   }
+  [data-reveal-state="hidden"],
+  [data-reveal-state="revealed"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+    will-change: auto !important;
+  }
+
+  .process-card .process-badge,
+  .about-process-header::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
 }

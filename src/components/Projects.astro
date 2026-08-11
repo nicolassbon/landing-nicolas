@@ -14,7 +14,7 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
 
 <section class="section" id="projects">
   <div class="container">
-    <h2 class="section-headline" data-i18n="projects.headline">{content.projects.headline}</h2>
+    <h2 class="section-headline" data-i18n="projects.headline" data-reveal="rise-sm">{content.projects.headline}</h2>
 
     <div class="projects-carousel-container">
       <button
@@ -31,7 +31,7 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
 
       <div class="projects-grid" id="projects-slider">
         {content.projects.items.map((project, idx) => (
-          <article class={`project-card ${idx === 0 ? 'active' : ''}`} data-index={idx}>
+          <article class={`project-card ${idx === 0 ? 'active' : ''}`} data-index={idx} data-reveal="rise-lg" data-reveal-delay={String(60 + idx * 200)}>
             <div class={`project-image-wrapper ${project.brightThumbnail ? 'bright-thumbnail-overlay' : ''}`}>
               <img
                 src={projectImages[project.id].src}

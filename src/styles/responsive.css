@@ -1,4 +1,26 @@
 @media (max-width: 900px) {
+  [data-reveal-state="hidden"][data-reveal="rise-md"],
+  [data-reveal-state="hidden"][data-reveal="rise-lg"] {
+    transform: translateY(24px);
+  }
+
+  [data-reveal-state="hidden"][data-reveal="scale-soft"] {
+    transform: scale(0.96);
+  }
+
+  [data-reveal-state="hidden"][data-reveal="from-left"],
+  [data-reveal-state="hidden"][data-reveal="from-right"] {
+    transform: translateY(20px);
+  }
+
+  .project-card[data-reveal-state] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0ms;
+    will-change: auto;
+  }
+
   .projects-carousel-container {
     position: relative;
     display: flex;

@@ -27,7 +27,7 @@ export const enContent: LandingContent = {
     title: 'Software Developer focused on web products.',
     valueProposition: 'I build reliable, maintainable web products with a focus on backend development, clear architecture, and code quality.',
     primaryCta: 'View projects',
-    secondaryCta: 'Contact me',
+    secondaryCta: 'Get in Touch',
     imageAlt: 'Pixel-art illustration of Nicolás Bon',
     techMarquee: {
       technologiesLabel: 'Technologies:',
@@ -136,7 +136,7 @@ export const enContent: LandingContent = {
           {
             number: '04',
             title: 'Deliver',
-            description: 'I test thoroughly and deliver everything documented, ready to use and scale.',
+            description: 'I test thoroughly and deliver everything documented, ready to ship and built to last.',
             tags: ['DOCUMENTATION', 'REVIEW', 'PRODUCTION'],
           },
         ],
@@ -145,7 +145,7 @@ export const enContent: LandingContent = {
   about: {
     eyebrow: 'ABOUT ME',
     headline: 'ABOUT ME',
-    copy: 'I’m Nicolás Bon, a software developer focused on web products who completed a University Technical Program in Web Development. I like to understand what people need before deciding how to build it. I especially enjoy backend development, clear architecture, and turning ideas into useful, maintainable solutions. I learn by doing, and I’m currently exploring how AI is transforming software development: I use it to expand what is possible and accelerate learning, without replacing judgment or understanding. Every project is an opportunity to solve problems better and keep growing.',
+    copy: "I'm Nicolás Bon, a software developer focused on web products with a University Technical degree in Web Development. I like to understand what someone actually needs before deciding how to build it. I especially enjoy backend development, clean architecture, and building things that are useful and hold up over time. I learn by building, and right now I'm exploring how AI is reshaping development: I use it to expand what's possible and speed up my learning, without replacing judgment or understanding. My experience isn't measured in years — it's measured in the projects I've built and am proud to show.",
     cv: {
       downloadCta: 'View CV',
       downloadUrl: '/cv/nicolas-bon-cv-en.pdf',
@@ -174,7 +174,7 @@ export const enContent: LandingContent = {
       },
     },
     directChannels: {
-      title: "Let's talk",
+      title: "Let's build something",
       description: "I'm open to work opportunities, projects, and collaborations. Send a message and let's talk.",
       emailLabel: 'Email me',
       linkedInLabel: 'Visit my LinkedIn profile',

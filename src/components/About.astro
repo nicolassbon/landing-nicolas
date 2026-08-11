@@ -22,7 +22,7 @@ const stepIcons = [
 
 <section class="section" id="about">
   <div class="container">
-    <div class="about-intro">
+    <div class="about-intro" data-reveal="rise-md">
       <h2 class="section-headline" data-i18n="about.headline">{content.about.headline}</h2>
       <div class="about-content">
         <div class="about-text">
@@ -46,14 +46,14 @@ const stepIcons = [
     </div>
 
     <div class="about-process-wrapper">
-      <div class="about-process-header">
+      <div class="about-process-header" data-reveal="rise-sm">
         <h3 class="about-process-headline" data-i18n="process.headline">{content.process.headline}</h3>
         <p class="about-process-subheadline" data-i18n="process.subheadline">{content.process.subheadline}</p>
       </div>
 
       <div class="process-grid">
         {content.process.steps.map((step, idx) => (
-          <div class="process-card">
+          <div class="process-card" data-reveal="rise-md" data-reveal-delay={String(idx * 200)}>
             <div class="process-card-header">
               <div class="process-badge">
                 <span class="process-icon" set:html={stepIcons[idx]} />

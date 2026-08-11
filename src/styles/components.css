@@ -1171,3 +1171,115 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
     white-space: nowrap;
   }
 }
+
+/* Hybrid scroll motion: cinematic structure with controlled playful accents. */
+[data-reveal] {
+  --reveal-duration: 800ms;
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal="rise-sm"] {
+  --reveal-duration: 650ms;
+}
+
+[data-reveal="rise-lg"] {
+  --reveal-duration: 900ms;
+}
+
+[data-reveal="scale-soft"] {
+  --reveal-duration: 950ms;
+}
+
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+[data-reveal-state="hidden"][data-reveal="rise-sm"] {
+  transform: translateY(10px);
+}
+
+[data-reveal-state="hidden"][data-reveal="rise-md"] {
+  transform: translateY(32px);
+}
+
+[data-reveal-state="hidden"][data-reveal="rise-lg"] {
+  transform: translateY(48px);
+}
+
+[data-reveal-state="hidden"][data-reveal="scale-soft"] {
+  transform: scale(0.92);
+}
+
+[data-reveal-state="hidden"][data-reveal="from-left"] {
+  transform: translateX(-28px);
+}
+
+[data-reveal-state="hidden"][data-reveal="from-right"] {
+  transform: translateX(28px);
+}
+
+[data-reveal-state="revealed"] {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--reveal-duration) var(--reveal-ease),
+              transform var(--reveal-duration) var(--reveal-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.about-process-header {
+  position: relative;
+}
+
+.about-process-header::after {
+  content: '';
+  position: absolute;
+  bottom: -0.65rem;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--color-action);
+  transform-origin: left;
+}
+
+.about-process-header[data-reveal-state="hidden"]::after {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.about-process-header[data-reveal-state="revealed"]::after {
+  animation: reveal-line-draw 750ms cubic-bezier(0.16, 1, 0.3, 1) 200ms backwards;
+}
+
+.process-card[data-reveal-state="hidden"] .process-badge {
+  opacity: 0;
+  transform: scale(0.78);
+}
+
+.process-card[data-reveal-state="revealed"] .process-badge {
+  animation: reveal-badge-pop 700ms cubic-bezier(0.34, 1.56, 0.64, 1)
+             calc(var(--reveal-delay, 0ms) + 160ms) backwards;
+}
+
+@keyframes reveal-line-draw {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal-badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

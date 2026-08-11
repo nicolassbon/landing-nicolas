@@ -27,7 +27,7 @@ export const esContent: LandingContent = {
     title: 'Desarrollador de software especializado en productos web.',
     valueProposition: 'Desarrollo productos web sólidos y mantenibles, con foco en backend, arquitectura clara y calidad de código.',
     primaryCta: 'Ver proyectos',
-    secondaryCta: 'Contactarme',
+    secondaryCta: 'Hablemos',
     imageAlt: 'Ilustración pixel art de Nicolás Bon',
     techMarquee: {
       technologiesLabel: 'Tecnologías:',
@@ -145,7 +145,7 @@ export const esContent: LandingContent = {
   about: {
     eyebrow: 'SOBRE MÍ',
     headline: 'SOBRE MÍ',
-    copy: 'Soy Nicolás Bon, Técnico Universitario en Desarrollo Web y desarrollador de software enfocado en productos web. Me gusta comprender qué necesita una persona antes de decidir cómo construirlo. Disfruto especialmente del backend, la arquitectura clara y convertir ideas en soluciones útiles y mantenibles. Aprendo haciendo, y hoy exploro cómo la IA está transformando el desarrollo: la uso para ampliar posibilidades y acelerar el aprendizaje, sin reemplazar el criterio ni la comprensión. Cada proyecto es una oportunidad para resolver mejor y seguir creciendo.',
+    copy: 'Soy Nicolás Bon, Técnico Universitario en Desarrollo Web y desarrollador de software enfocado en productos web. Me gusta comprender qué necesita una persona antes de decidir cómo construirlo. Disfruto especialmente del backend, la arquitectura clara y convertir ideas en soluciones útiles y mantenibles. Aprendo haciendo, y hoy exploro cómo la IA está transformando el desarrollo: la uso para ampliar posibilidades y acelerar el aprendizaje, sin reemplazar el criterio ni la comprensión. Mi experiencia no se mide en años, sino en los proyectos que hice y que me enorgullece mostrar.',
     cv: {
       downloadCta: 'Ver CV',
       downloadUrl: '/cv/nicolas-bon-cv-es.pdf',
