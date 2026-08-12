@@ -52,13 +52,13 @@ describe('Contact Form Validation & State Machine', () => {
 
   it('locks submission during active attempt to prevent duplicate submits', () => {
     const lock = new FormSubmissionLock();
-    expect(lock.acquire('attempt-1')).toBe(true);
-    expect(lock.acquire('attempt-2')).toBe(false); // Second acquire while locked fails
+    expect(lock.acquire()).toBe(true);
+    expect(lock.acquire()).toBe(false); // Second acquire while locked fails
     expect(lock.isLocked()).toBe(true);
 
     lock.release();
     expect(lock.isLocked()).toBe(false);
-    expect(lock.acquire('attempt-3')).toBe(true); // Re-acquire after release succeeds
+    expect(lock.acquire()).toBe(true); // Re-acquire after release succeeds
   });
 
   it('handles honeypot field fill as suspected abuse without throw', () => {

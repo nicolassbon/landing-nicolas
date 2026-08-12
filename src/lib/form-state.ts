@@ -75,27 +75,20 @@ export function validateContactForm(data: Partial<ContactFormData>, locale: 'es'
 
 export class FormSubmissionLock {
   private locked = false;
-  private currentAttemptId: string | null = null;
 
-  public acquire(attemptId: string): boolean {
+  public acquire(): boolean {
     if (this.locked) {
       return false;
     }
     this.locked = true;
-    this.currentAttemptId = attemptId;
     return true;
   }
 
   public release(): void {
     this.locked = false;
-    this.currentAttemptId = null;
   }
 
   public isLocked(): boolean {
     return this.locked;
-  }
-
-  public getAttemptId(): string | null {
-    return this.currentAttemptId;
   }
 }

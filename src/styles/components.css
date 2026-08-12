@@ -475,30 +475,6 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   color: var(--color-muted);
 }
 
-.project-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-xs);
-  font-size: 0.875rem;
-}
-
-.project-type-tag {
-  background: var(--color-chip-bg);
-  border: 1px solid var(--color-border);
-  padding: 0.125rem 0.5rem;
-  border-radius: var(--radius-sm);
-  color: var(--color-action);
-  font-weight: 600;
-}
-
-.project-context-tag {
-  background: var(--color-chip-bg);
-  border: 1px solid var(--color-border);
-  padding: 0.125rem 0.5rem;
-  border-radius: var(--radius-sm);
-  color: var(--color-muted);
-}
-
 .project-description {
   color: var(--color-text);
   font-size: 0.9375rem;
@@ -839,16 +815,12 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   flex-shrink: 0;
 }
 
-/* Easter egg: Cloud (OCI) links to the verifiable Oracle credential */
+/* Easter egg: the first Oracle item links to the verifiable public credential. */
 .tech-marquee-item--link {
   position: relative;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-}
-
-.tech-marquee-item--link .tech-marquee-label {
-  transition: color var(--transition-fast);
 }
 
 .tech-marquee-item--link:hover .tech-marquee-label,
@@ -874,14 +846,13 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   transform: scale(1) rotate(0deg);
 }
 
-.tech-marquee-item--link {
+.tech-marquee-item--credential {
   animation: tech-marquee-breathe 2.8s ease-in-out infinite;
   transform-origin: center;
 }
 
 .tech-marquee-item--link:hover,
-.tech-marquee-item--link:focus-visible,
-.tech-marquee-item--link.is-seen {
+.tech-marquee-item--link:focus-visible {
   animation: none;
 }
 

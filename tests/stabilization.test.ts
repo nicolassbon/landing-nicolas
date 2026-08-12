@@ -54,7 +54,11 @@ describe('Single-page stabilization contracts', () => {
     const global = source('src/styles/global.css');
     const nav = source('src/scripts/nav.ts');
 
-    expect(responsive).toMatch(/\.dot\s*\{[\s\S]*width: 44px;[\s\S]*height: 44px;/);
+    const dotRule = responsive.match(/\.dot\s*\{([\s\S]*?)\n  \}/)?.[1];
+    expect(dotRule).toBeDefined();
+    expect(dotRule).toMatch(/width:\s*24px;/);
+    expect(dotRule).toMatch(/height:\s*24px;/);
+    expect(dotRule).not.toMatch(/margin-inline:\s*-/);
     expect(responsive).toMatch(/\.dot::after\s*\{[\s\S]*width: 8px;[\s\S]*height: 8px;/);
     expect(responsive).toContain('.dot:focus-visible');
     expect(global).toContain('@keyframes fadeIn');

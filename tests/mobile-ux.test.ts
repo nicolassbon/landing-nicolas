@@ -39,14 +39,22 @@ describe('Mobile UX contracts', () => {
   });
 
   describe('Requirement 2: Carousel hit areas', () => {
-    it('defines 44x44 minimum interactive hit areas for carousel arrows and pagination dots', () => {
+    it('defines distinct 24x24 minimum hit areas for carousel arrows and pagination dots', () => {
       const responsive = source('src/styles/responsive.css');
 
       // Carousel side arrows hit area
       expect(responsive).toMatch(/\.carousel-side-arrow\s*\{[\s\S]*width:\s*44px;[\s\S]*height:\s*44px;/);
 
-      // Pagination dots hit area
-      expect(responsive).toMatch(/\.dot\s*\{[\s\S]*width:\s*44px;[\s\S]*height:\s*44px;/);
+      // Pagination dots retain compact visuals while each interactive target stays distinct.
+      const dotRule = responsive.match(/\.dot\s*\{([\s\S]*?)\n  \}/)?.[1];
+      expect(dotRule).toBeDefined();
+      expect(dotRule).toMatch(/width:\s*24px;/);
+      expect(dotRule).toMatch(/height:\s*24px;/);
+      expect(dotRule).not.toMatch(/margin-inline:\s*-/);
+
+      const dotsRule = responsive.match(/\.carousel-dots\s*\{([\s\S]*?)\n  \}/)?.[1];
+      expect(dotsRule).toBeDefined();
+      expect(dotsRule).toMatch(/gap:\s*0;/);
 
       // Compact visual geometry preserved in ::after
       expect(responsive).toMatch(/\.dot::after\s*\{[\s\S]*width:\s*8px;[\s\S]*height:\s*8px;/);

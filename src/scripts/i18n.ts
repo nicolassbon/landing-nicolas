@@ -25,7 +25,7 @@ const ALLOWED_ATTRIBUTES = new Set([
 
 let initialized = false;
 
-function isLocale(value: string | null): value is SupportedLocale {
+function isLocale(value: string | null | undefined): value is SupportedLocale {
   return value === 'es' || value === 'en';
 }
 

@@ -54,7 +54,7 @@ export function initContactForm(): void {
 
     if (!validation.isValid) {
       let firstInvalid: HTMLElement | null = null;
-      Object.keys(validation.errors).forEach((key) => {
+      for (const key of Object.keys(validation.errors)) {
         const errEl = document.getElementById(`error-${key}`);
         const field = document.getElementById(`field-${key}`);
         if (errEl) {
@@ -66,13 +66,12 @@ export function initContactForm(): void {
             firstInvalid ||= field;
           }
         }
-      });
-      firstInvalid?.focus();
+      }
+      if (firstInvalid) firstInvalid.focus();
       return;
     }
 
-    const attemptId = `attempt-${Date.now()}`;
-    if (!lock.acquire(attemptId)) {
+    if (!lock.acquire()) {
       return; // Locked
     }
 

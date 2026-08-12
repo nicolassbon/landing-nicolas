@@ -105,7 +105,7 @@ export function initNav(): void {
       });
     };
 
-    if ('IntersectionObserver' in window) {
+    if (typeof IntersectionObserver === 'function') {
       const observerOptions: IntersectionObserverInit = {
         root: null,
         rootMargin: '-20% 0px -55% 0px',
