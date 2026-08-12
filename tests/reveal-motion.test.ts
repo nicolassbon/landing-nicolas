@@ -75,13 +75,19 @@ describe('Hybrid scroll motion system', () => {
       expect(globalStyles).toMatch(/prefers-reduced-motion:[\s\S]*data-reveal-state="hidden"[\s\S]*opacity:\s*1\s*!important/);
       expect(globalStyles).toMatch(/prefers-reduced-motion:[\s\S]*transition:\s*none\s*!important/);
     });
+
+    it('restores uniform card hover timing after staggered reveals finish', () => {
+      expect(componentStyles).toMatch(/\.project-card\[data-reveal-state="revealed"\]\[data-reveal-complete\]\s*\{[\s\S]*transition:\s*transform var\(--transition-normal\), box-shadow var\(--transition-normal\);[\s\S]*transition-delay:\s*0ms;/);
+      expect(componentStyles).toMatch(/\.process-card\[data-reveal-state="revealed"\]\[data-reveal-complete\]\s*\{[\s\S]*transition:\s*transform var\(--transition-normal\), box-shadow var\(--transition-normal\), border-color var\(--transition-normal\);[\s\S]*transition-delay:\s*0ms;/);
+    });
   });
 
   describe('observer behavior and progressive enhancement', () => {
     function createMockElement(id: string, attrs: Record<string, string> = {}) {
       const store = { ...attrs };
       const cssVars: Record<string, string> = {};
-      return {
+      const listeners: Record<string, (event: TransitionEvent) => void> = {};
+      const element = {
         id,
         getAttribute: (name: string) => store[name] ?? null,
         setAttribute: (name: string, value: string) => {
@@ -93,7 +99,17 @@ describe('Hybrid scroll motion system', () => {
           },
           getPropertyValue: (name: string) => cssVars[name] ?? '',
         },
+        addEventListener: (type: string, listener: (event: TransitionEvent) => void) => {
+          listeners[type] = listener;
+        },
+        removeEventListener: (type: string) => {
+          delete listeners[type];
+        },
+        dispatchTransitionEnd: (propertyName: string) => {
+          listeners.transitionend?.({ target: element, propertyName } as unknown as TransitionEvent);
+        },
       };
+      return element;
     }
 
     let elements: ReturnType<typeof createMockElement>[];
@@ -153,6 +169,17 @@ describe('Hybrid scroll motion system', () => {
       expect(observer.unobserve).toHaveBeenCalledWith(elements[0]);
     });
 
+    it('marks a reveal complete only after its entry transition finishes', () => {
+      initReveal();
+      observer.callback([{ target: elements[1] as unknown as HTMLElement, isIntersecting: true }]);
+
+      elements[1].dispatchTransitionEnd('transform');
+      expect(elements[1].getAttribute('data-reveal-complete')).toBeNull();
+
+      elements[1].dispatchTransitionEnd('opacity');
+      expect(elements[1].getAttribute('data-reveal-complete')).toBe('');
+    });
+
     it('reveals immediately for reduced motion or unsupported observers', () => {
       vi.stubGlobal('window', {
         matchMedia: vi.fn().mockReturnValue({ matches: true }),
@@ -160,11 +187,13 @@ describe('Hybrid scroll motion system', () => {
       });
       initReveal();
       expect(elements.every((element) => element.getAttribute('data-reveal-state') === 'revealed')).toBe(true);
+      expect(elements.every((element) => element.getAttribute('data-reveal-complete') === '')).toBe(true);
       expect(observer.observe).not.toHaveBeenCalled();
 
       vi.stubGlobal('window', { matchMedia: vi.fn().mockReturnValue({ matches: false }) });
       initReveal();
       expect(elements.every((element) => element.getAttribute('data-reveal-state') === 'revealed')).toBe(true);
+      expect(elements.every((element) => element.getAttribute('data-reveal-complete') === '')).toBe(true);
     });
 
     it('rolls every element back to visible if observer setup fails after hiding begins', () => {

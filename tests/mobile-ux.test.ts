@@ -36,6 +36,20 @@ describe('Mobile UX contracts', () => {
       const i18nScript = source('src/scripts/i18n.ts');
       expect(i18nScript).toContain('updateMenuToggleLabel');
     });
+
+    it('keeps navigation visible until its enhancement initializes', () => {
+      const navScript = source('src/scripts/nav.ts');
+      const responsive = source('src/styles/responsive.css');
+
+      expect(navScript).toContain("header.classList.add('nav-enhanced')");
+      expect(responsive).toMatch(/\.site-header\.nav-enhanced\s+\.site-nav\s*\{[\s\S]*display:\s*none;/);
+      const hiddenNavSelectors = Array.from(
+        responsive.matchAll(/^  ([^{\n]*\.site-nav)\s*\{\n([\s\S]*?)^  \}/gm),
+      )
+        .filter(([, , declarations]) => declarations.includes('display: none;'))
+        .map(([, selector]) => selector.trim());
+      expect(hiddenNavSelectors).toEqual(['.site-header.nav-enhanced .site-nav']);
+    });
   });
 
   describe('Requirement 2: Carousel hit areas', () => {
@@ -64,6 +78,20 @@ describe('Mobile UX contracts', () => {
       const components = source('src/styles/components.css');
       expect(components).toMatch(/\.carousel-side-arrow\s*\{\s*display:\s*none;\s*\}/);
       expect(components).toMatch(/\.carousel-dots-wrapper\s*\{\s*display:\s*none;\s*\}/);
+    });
+
+    it('keeps every project card visible until the carousel initializes', () => {
+      const projectsScript = source('src/scripts/projects.ts');
+      const responsive = source('src/styles/responsive.css');
+
+      expect(projectsScript).toContain("projectsSection?.classList.add('projects-enhanced')");
+      expect(responsive).toMatch(/\.projects-enhanced\s+\.project-card:not\(\.active\)\s*\{\s*display:\s*none;/);
+      const hiddenCardSelectors = Array.from(
+        responsive.matchAll(/^  ([^{\n]*\.project-card:not\(\.active\))\s*\{\n([\s\S]*?)^  \}/gm),
+      )
+        .filter(([, , declarations]) => declarations.includes('display: none;'))
+        .map(([, selector]) => selector.trim());
+      expect(hiddenCardSelectors).toEqual(['.projects-enhanced .project-card:not(.active)']);
     });
   });
 

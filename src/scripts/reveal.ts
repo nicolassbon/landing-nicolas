@@ -1,7 +1,19 @@
 const revealAll = (elements: NodeListOf<HTMLElement> | HTMLElement[]): void => {
   elements.forEach((element) => {
     element.setAttribute('data-reveal-state', 'revealed');
+    element.setAttribute('data-reveal-complete', '');
   });
+};
+
+const markRevealComplete = (element: HTMLElement): void => {
+  const complete = (event: TransitionEvent) => {
+    if (event.target !== element || event.propertyName !== 'opacity') return;
+
+    element.setAttribute('data-reveal-complete', '');
+    element.removeEventListener('transitionend', complete);
+  };
+
+  element.addEventListener('transitionend', complete);
 };
 
 export function initReveal(): void {
@@ -31,6 +43,7 @@ export function initReveal(): void {
 
           const element = entry.target as HTMLElement;
           element.setAttribute('data-reveal-state', 'revealed');
+          markRevealComplete(element);
           observer.unobserve(element);
         });
       },

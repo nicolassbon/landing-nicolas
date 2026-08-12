@@ -165,4 +165,6 @@ export function initNav(): void {
       closeMenu();
     }
   });
+
+  header.classList.add('nav-enhanced');
 }

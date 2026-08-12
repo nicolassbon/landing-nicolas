@@ -29,7 +29,7 @@
     width: 100%;
   }
 
-  .carousel-side-arrow {
+  .projects-enhanced .carousel-side-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -84,7 +84,7 @@
     flex-direction: column;
   }
 
-  .project-card:not(.active) {
+  .projects-enhanced .project-card:not(.active) {
     display: none;
   }
 
@@ -147,7 +147,7 @@
     flex: 1;
   }
 
-  .carousel-dots-wrapper {
+  .projects-enhanced .carousel-dots-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -248,7 +248,7 @@
     padding-bottom: var(--space-xs);
   }
 
-  .menu-toggle {
+  .site-header.nav-enhanced .menu-toggle {
     display: inline-flex;
     order: 1;
   }
@@ -258,7 +258,7 @@
     order: 2;
   }
 
-  .site-nav {
+  .site-header.nav-enhanced .site-nav {
     display: none;
     position: absolute;
     top: 100%;

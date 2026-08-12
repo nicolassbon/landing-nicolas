@@ -6,7 +6,9 @@ export function initMobileProjects(): void {
   const indicator = document.getElementById('project-position-indicator');
   const dotsContainer = document.getElementById('project-dots');
 
-  if (!cards.length || !prevBtn || !nextBtn) return;
+  const projectsSection = slider?.closest<HTMLElement>('#projects');
+
+  if (!slider || !cards.length || !prevBtn || !nextBtn) return;
   if (prevBtn.dataset.initialized === 'true') return;
   prevBtn.dataset.initialized = 'true';
 
@@ -135,5 +137,6 @@ export function initMobileProjects(): void {
     updateCards();
   });
 
+  projectsSection?.classList.add('projects-enhanced');
   updateCards();
 }
