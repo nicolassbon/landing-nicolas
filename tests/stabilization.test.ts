@@ -68,7 +68,9 @@ describe('Single-page stabilization contracts', () => {
     const tokens = source('src/styles/tokens.css');
 
     expect(head).not.toContain('devicon.min.css');
-    expect(head).not.toContain('/favicon.svg');
+    expect(head).toContain('type="image/svg+xml" href="/favicon.svg"');
+    expect(head).toContain('type="image/png" sizes="32x32" href="/favicon.png"');
+    expect(head).not.toContain('href="/new-favicon.png"');
     expect(tokens).toContain('--shadow-modal: var(--shadow-card)');
     expect(tokens).toContain('--color-action-subtle: var(--color-action-hover)');
   });

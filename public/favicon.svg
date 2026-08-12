@@ -1,6 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1e1e2e"/>
-  <g fill="none" stroke="#b4befe" stroke-width="56" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="148,392 148,120 364,392 364,120"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Terminal prompt favicon">
+  <defs>
+    <linearGradient id="promptGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#89b4fa"/>
+      <stop offset="100%" stop-color="#b4befe"/>
+    </linearGradient>
+    <linearGradient id="underscoreGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cdd6f4"/>
+      <stop offset="100%" stop-color="#bac2de"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background tile -->
+  <rect x="32" y="32" width="448" height="448" rx="84" fill="#1e1e2e" stroke="#45475a" stroke-width="16"/>
+
+  <!-- Prompt chevron -->
+  <path d="M170 164 L280 256 L170 348"
+        fill="none"
+        stroke="url(#promptGrad)"
+        stroke-width="36"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Underscore -->
+  <line x1="290" y1="356" x2="395" y2="356"
+        stroke="url(#underscoreGrad)"
+        stroke-width="34"
+        stroke-linecap="round"/>
 </svg>
