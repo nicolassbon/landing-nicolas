@@ -106,6 +106,10 @@ export interface LandingContent {
       messageLabel: string;
       submitButton: string;
       submittingButton: string;
+      sendingTitle: string;
+      successTitle: string;
+      errorTitle: string;
+      closeButton: string;
       successAction: string;
       successMessage: string;
       errorMessage: string;

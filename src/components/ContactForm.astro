@@ -52,12 +52,6 @@ const direct = content.contact.directChannels;
       </div>
 
       <div class="contact-form-panel" data-reveal="from-right" data-reveal-delay="200">
-        <div id="form-status-success" class="status-message status-success" role="status" aria-live="polite" hidden>
-          <span data-i18n="contact.form.successMessage">{formCopy.successMessage}</span>
-        </div>
-        <div id="form-status-error" class="status-message status-error" role="alert" aria-live="assertive" hidden>
-          <span data-i18n="contact.form.errorMessage">{formCopy.errorMessage}</span>
-        </div>
         <div id="form-status-bot" class="status-message status-error" role="alert" aria-live="assertive" hidden>
           <span data-i18n="contact.form.botStateMessage">{formCopy.botStateMessage}</span>
         </div>
@@ -118,6 +112,42 @@ const direct = content.contact.directChannels;
       </div>
     </div>
   </div>
+
+  <dialog id="contact-feedback-dialog" class="contact-feedback-dialog" aria-modal="true" tabindex="-1">
+    <div class="contact-feedback-dialog__content">
+      <div data-feedback-state="sending">
+        <div class="contact-feedback-dialog__loader" aria-hidden="true"></div>
+        <h2 id="contact-feedback-sending-title" class="contact-feedback-dialog__title" data-i18n="contact.form.sendingTitle">
+          {formCopy.sendingTitle}
+        </h2>
+        <p class="contact-feedback-dialog__message" role="status" aria-live="polite" data-i18n="contact.form.submittingButton">
+          {formCopy.submittingButton}
+        </p>
+      </div>
+
+      <div data-feedback-state="success" hidden>
+        <h2 id="contact-feedback-success-title" class="contact-feedback-dialog__title" data-i18n="contact.form.successTitle">
+          {formCopy.successTitle}
+        </h2>
+        <p class="contact-feedback-dialog__message" role="status" aria-live="polite" data-i18n="contact.form.successMessage">
+          {formCopy.successMessage}
+        </p>
+      </div>
+
+      <div data-feedback-state="error" hidden>
+        <h2 id="contact-feedback-error-title" class="contact-feedback-dialog__title" data-i18n="contact.form.errorTitle">
+          {formCopy.errorTitle}
+        </h2>
+        <p class="contact-feedback-dialog__message" role="alert" aria-live="assertive" data-i18n="contact.form.errorMessage">
+          {formCopy.errorMessage}
+        </p>
+      </div>
+
+      <button id="contact-feedback-close" class="btn btn-primary contact-feedback-dialog__close" type="button" hidden data-i18n="contact.form.closeButton">
+        {formCopy.closeButton}
+      </button>
+    </div>
+  </dialog>
 </section>
 
 <script>

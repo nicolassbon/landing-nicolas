@@ -7,24 +7,64 @@ export function initContactForm(): void {
 
   const lock = new FormSubmissionLock();
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-  const successMsg = document.getElementById('form-status-success');
-  const errorMsg = document.getElementById('form-status-error');
   const botMsg = document.getElementById('form-status-bot');
-  const statusElements = [successMsg, errorMsg, botMsg].filter(Boolean) as HTMLElement[];
+  const dialog = document.getElementById('contact-feedback-dialog') as HTMLDialogElement | null;
+  const closeBtn = document.getElementById('contact-feedback-close') as HTMLButtonElement | null;
+  const feedbackStates = dialog?.querySelectorAll<HTMLElement>('[data-feedback-state]') ?? [];
+  let isFinalState = false;
+  let returnFocus: HTMLElement | null = null;
 
-  const hideStatuses = () => statusElements.forEach((element) => { element.hidden = true; });
-  const showStatus = (element: HTMLElement | null) => {
-    hideStatuses();
-    if (element) element.hidden = false;
+  const setFeedbackState = (state: 'sending' | 'success' | 'error') => {
+    feedbackStates.forEach((element) => {
+      element.hidden = element.dataset.feedbackState !== state;
+    });
+    isFinalState = state !== 'sending';
+    if (dialog) {
+      dialog.setAttribute('aria-labelledby', `contact-feedback-${state}-title`);
+    }
+    if (closeBtn) {
+      closeBtn.hidden = !isFinalState;
+    }
   };
 
-  hideStatuses();
+  const openFeedbackDialog = () => {
+    if (!dialog) return;
+
+    returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : submitBtn;
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    dialog.focus();
+  };
+
+  const showFinalFeedback = (state: 'success' | 'error') => {
+    setFeedbackState(state);
+    closeBtn?.focus();
+  };
+
+  if (botMsg) botMsg.hidden = true;
+  setFeedbackState('sending');
   form.noValidate = true;
+
+  dialog?.addEventListener('cancel', (event) => {
+    if (!isFinalState) event.preventDefault();
+  });
+
+  dialog?.addEventListener('close', () => {
+    returnFocus?.focus();
+    returnFocus = null;
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    if (isFinalState) dialog?.close();
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    hideStatuses();
+    if (botMsg) botMsg.hidden = true;
 
     const formData = new FormData(form);
     const data: Partial<ContactFormData> = {
@@ -48,7 +88,7 @@ export function initContactForm(): void {
     });
 
     if (validation.isBot) {
-      showStatus(botMsg);
+      if (botMsg) botMsg.hidden = false;
       return;
     }
 
@@ -81,6 +121,9 @@ export function initContactForm(): void {
       submitBtn.textContent = submitBtn.getAttribute('data-submitting-label') || submitBtn.textContent;
     }
 
+    setFeedbackState('sending');
+    openFeedbackDialog();
+
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 10000);
 
@@ -100,14 +143,14 @@ export function initContactForm(): void {
       clearTimeout(timeoutId);
 
       if (response.ok) {
-        showStatus(successMsg);
+        showFinalFeedback('success');
         form.reset();
       } else {
-        showStatus(errorMsg);
+        showFinalFeedback('error');
       }
-    } catch (err) {
+    } catch {
       clearTimeout(timeoutId);
-      showStatus(errorMsg);
+      showFinalFeedback('error');
     } finally {
       lock.release();
       if (submitBtn) {
