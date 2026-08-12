@@ -422,6 +422,10 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   text-decoration: none;
 }
 
+.overlay-action-label {
+  display: none;
+}
+
 .overlay-icon-btn:hover {
   transform: scale(1.12);
   text-decoration: none;
