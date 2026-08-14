@@ -91,6 +91,42 @@ const projectImages = { nido: nidoImage, budgeting: budgetingImage, notification
                   <span class="tech-chip" data-i18n={`projects.items.${idx}.technologies.${techIdx}`}>{tech}</span>
                 ))}
               </div>
+
+              <div class="project-card-actions">
+                {project.codeUrl && (
+                  <a
+                    href={project.codeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card-btn github-btn"
+                    aria-label={project.codeLabel}
+                    title={project.codeLabel}
+                    data-i18n-attr={`aria-label:projects.items.${idx}.codeLabel;title:projects.items.${idx}.codeLabel`}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    <span data-i18n={`projects.items.${idx}.codeLabel`}>{project.codeLabel}</span>
+                  </a>
+                )}
+                {project.demoUrl && project.demoUrl !== project.codeUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card-btn demo-btn"
+                    aria-label={project.demoLabel}
+                    title={project.demoLabel}
+                    data-i18n-attr={`aria-label:projects.items.${idx}.demoLabel;title:projects.items.${idx}.demoLabel`}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8z"></path>
+                      <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    <span data-i18n={`projects.items.${idx}.demoLabel`}>{project.demoLabel}</span>
+                  </a>
+                )}
+              </div>
             </div>
           </article>
         ))}

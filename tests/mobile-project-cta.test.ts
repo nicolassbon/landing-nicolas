@@ -13,10 +13,10 @@ describe("Mobile project CTA contracts", () => {
 
   it("reuses localized code and demo links with visible mobile labels", () => {
     expect(projects).toContain(
-      'class="overlay-action-label" data-i18n={`projects.items.${idx}.codeLabel`}',
+      'class="project-card-btn github-btn"',
     );
     expect(projects).toContain(
-      'class="overlay-action-label" data-i18n={`projects.items.${idx}.demoLabel`}',
+      'class="project-card-btn demo-btn"',
     );
     expect(projects).toContain('target="_blank"');
     expect(projects).toContain('rel="noopener noreferrer"');
@@ -31,18 +31,18 @@ describe("Mobile project CTA contracts", () => {
     );
   });
 
-  it("makes the mobile CTA persistently actionable without a full-image overlay", () => {
+  it("places the mobile CTA within the card body without overlaying the image", () => {
     expect(responsive).toMatch(
-      /@media \(max-width: 900px\)[\s\S]*\.project-overlay\s*\{[\s\S]*inset:\s*auto 0\.5rem 0\.5rem auto;[\s\S]*background:\s*transparent;[\s\S]*backdrop-filter:\s*none;[\s\S]*opacity:\s*1;[\s\S]*pointer-events:\s*auto;/,
+      /@media \(max-width: 900px\)[\s\S]*\.project-overlay\s*\{\s*display:\s*none\s*!important;/,
     );
     expect(responsive).toMatch(
-      /@media \(max-width: 900px\)[\s\S]*\.overlay-icon-btn\s*\{[\s\S]*min-width:\s*44px;[\s\S]*height:\s*44px;[\s\S]*min-height:\s*44px;/,
+      /@media \(max-width: 900px\)[\s\S]*\.project-card-actions\s*\{\s*display:\s*flex;/,
     );
-    expect(responsive).toMatch(
-      /@media \(max-width: 900px\)[\s\S]*\.overlay-action-label\s*\{\s*display:\s*inline;/,
+    expect(components).toMatch(
+      /\.project-card-btn\s*\{[\s\S]*min-height:\s*40px;[\s\S]*border-radius:\s*var\(--radius-full\);/,
     );
-    expect(responsive).toMatch(
-      /@media \(max-width: 900px\)[\s\S]*\.overlay-icon-btn:focus-visible\s*\{/,
+    expect(components).toMatch(
+      /\.project-card-btn:focus-visible\s*\{/,
     );
   });
 

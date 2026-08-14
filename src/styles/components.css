@@ -257,14 +257,14 @@
 }
 
 .hero-visual {
+  --hero-size: clamp(18rem, 28vw, 28rem);
   position: relative;
   isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  inline-size: min(100%, clamp(25rem, 30vw, 28rem));
+  inline-size: var(--hero-size);
   aspect-ratio: 2 / 3;
-  max-height: 672px;
   margin: 0 auto;
   overflow: visible;
 }
@@ -273,7 +273,7 @@
   content: "";
   position: absolute;
   z-index: 0;
-  inline-size: clamp(18rem, 28vw, 28rem);
+  inline-size: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-hero-disc);
@@ -287,6 +287,13 @@
   block-size: 100%;
   object-fit: contain;
   object-position: center;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 50%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #000 calc(var(--hero-size) / 2 - 0.5px), transparent calc(var(--hero-size) / 2));
+  mask-image:
+    linear-gradient(to bottom, #000 50%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #000 calc(var(--hero-size) / 2 - 0.5px), transparent calc(var(--hero-size) / 2));
+  mask-composite: add;
 }
 
 @media (min-width: 901px) {
@@ -437,27 +444,18 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   text-decoration: none;
 }
 
-.overlay-icon-btn.github-btn {
+.overlay-icon-btn.github-btn,
+.overlay-icon-btn.demo-btn {
   background: #181825;
   color: #cdd6f4;
   border: 1px solid var(--color-border);
 }
 
-.overlay-icon-btn.github-btn:hover {
+.overlay-icon-btn.github-btn:hover,
+.overlay-icon-btn.demo-btn:hover {
   background: #313244;
   color: #ffffff;
   border-color: var(--color-action);
-}
-
-.overlay-icon-btn.demo-btn {
-  background: #ffffff;
-  color: #11111b;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-}
-
-.overlay-icon-btn.demo-btn:hover {
-  background: #f5e0dc;
-  color: #11111b;
 }
 
 .project-body {
@@ -510,10 +508,38 @@ html[data-theme='dark'] .project-image-wrapper.bright-thumbnail-overlay::after,
   border: 1px solid var(--color-border);
 }
 
-.project-actions {
-  display: flex;
-  gap: var(--space-sm);
-  margin-top: var(--space-md);
+.project-card-actions {
+  display: none;
+}
+
+.project-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  min-height: 40px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  background: #181825;
+  color: #cdd6f4;
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.project-card-btn:hover {
+  background: #313244;
+  color: #ffffff;
+  border-color: var(--color-action);
+  text-decoration: none;
+}
+
+.project-card-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 #projects .section-headline {

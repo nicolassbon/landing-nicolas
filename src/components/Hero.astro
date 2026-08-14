@@ -1,7 +1,7 @@
 ---
 import type { LandingContent } from '../content/schema';
 import { Image } from 'astro:assets';
-import pixelArt from '../assets/foto-perfil-pixelart.png';
+import profilePhoto from '../assets/foto-perfil-real-hero.png';
 import TechMarquee from './TechMarquee.astro';
 
 interface Props {
@@ -27,7 +27,7 @@ const { content } = Astro.props;
 
       <figure class="hero-visual" data-reveal="scale-soft" data-reveal-delay="500">
         <Image
-          src={pixelArt}
+          src={profilePhoto}
           alt={content.hero.imageAlt}
           data-i18n-attr="alt:hero.imageAlt"
           class="hero-image"

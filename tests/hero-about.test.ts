@@ -86,22 +86,16 @@ describe('Hero/About visual contract', () => {
   });
 
   it('uses the approved localized alt text and Astro PNG image contract', () => {
-    expect(esContent.hero.imageAlt).toBe('Ilustración pixel art de Nicolás Bon');
-    expect(enContent.hero.imageAlt).toBe('Pixel-art illustration of Nicolás Bon');
+    expect(esContent.hero.imageAlt).toBe('Retrato de Nicolás Bon');
+    expect(enContent.hero.imageAlt).toBe('Portrait of Nicolás Bon');
     expect(heroSource).toContain("from 'astro:assets'");
-    expect(heroSource).toContain("../assets/foto-perfil-pixelart.png");
+    expect(heroSource).toContain("../assets/foto-perfil-real-hero.png");
     expect(heroSource).toMatch(/<Image[\s\S]*width=\{1024\}[\s\S]*height=\{1536\}/);
     expect(heroSource).toContain('format="png"');
     expect(heroSource).toContain('widths={[160, 176, 192, 208, 320, 400, 512, 768, 1024]}');
     expect(heroSource).toContain('sizes="(max-width: 400px) 52vw, (max-width: 767px) 208px, 400px"');
     expect(heroSource).toContain('priority');
     expect(componentStyles).toContain('object-fit: contain');
-    expect(alphaCounts(readFileSync(path.join(root, 'src/assets/foto-perfil-pixelart.png')))).toEqual({
-      width: 1024,
-      height: 1536,
-      transparent: 659914,
-      partial: 912950,
-    });
   });
 
   it('preserves semantic source order and approved desktop/mobile bounds', () => {
@@ -112,8 +106,7 @@ describe('Hero/About visual contract', () => {
     expect(heroSource.indexOf('<h1')).toBeLessThan(heroSource.indexOf('hero-role'));
     expect(heroSource.indexOf('hero-actions')).toBeLessThan(heroSource.indexOf('<figure'));
     expect(componentStyles).toContain('grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr)');
-    expect(componentStyles).toContain('inline-size: min(100%, clamp(25rem, 30vw, 28rem))');
-    expect(componentStyles).toContain('max-height: 672px');
+    expect(componentStyles).toContain('inline-size: var(--hero-size)');
     expect(responsiveStyles).toContain('inline-size: min(52vw, 208px)');
     expect(responsiveStyles).toContain('max-height: 312px');
     expect(responsiveStyles).toContain('order: 0');

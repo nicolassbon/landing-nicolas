@@ -28,7 +28,7 @@ export const esContent: LandingContent = {
     valueProposition: 'Desarrollo productos web sólidos y mantenibles, con foco en backend, arquitectura clara y calidad de código.',
     primaryCta: 'Ver proyectos',
     secondaryCta: 'Hablemos',
-    imageAlt: 'Ilustración pixel art de Nicolás Bon',
+    imageAlt: 'Retrato de Nicolás Bon',
     techMarquee: {
       technologiesLabel: 'Tecnologías:',
       credentialLabel: 'Ver credencial pública de Oracle Cloud Infrastructure 2025 Certified Foundations Associate',
@@ -78,7 +78,7 @@ export const esContent: LandingContent = {
         description: 'Aplicación de finanzas personales para registrar gastos diarios de forma rápida mediante voz y texto procesados con IA.',
         technologies: ['Java', 'Spring Boot', 'Spring AI', 'PostgreSQL', 'Flyway', 'Docker'],
         codeUrl: 'https://github.com/nicolassbon/budgeting-api',
-        demoUrl: 'https://github.com/nicolassbon/budgeting-api',
+        demoUrl: 'https://budgeting-challenge.vercel.app/',
         demoLabel: 'Ver demo',
         codeLabel: 'Código fuente',
         image: {
