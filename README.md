@@ -27,6 +27,14 @@ pnpm check    # Run Astro checks, build, tests, and output validation
 pnpm preview  # Preview the production build locally
 ```
 
+## Theme behavior
+
+- Order: saved choice (`dark` or `light`), then the system preference, then dark.
+- It is resolved before the first paint, without a reload or a layout shift, and updates `color-scheme` and `meta[name="theme-color"]`.
+- Changing the language, the URL, the hash or the section never resets it.
+
+Visual identity: [`docs/DESIGN.md`](docs/DESIGN.md). Copy: [`docs/CONTENT.md`](docs/CONTENT.md).
+
 ## Deployment
 
 The site is configured for Netlify. Deploy from the `main` branch with:

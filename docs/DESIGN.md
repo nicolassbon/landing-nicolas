@@ -1,172 +1,196 @@
 ---
-version: current
-name: Nicolás Bon - Decisiones de diseño
-description: Decisiones durables de diseño, tokens, restricciones y alcance vigente de la landing profesional de Nicolás Bon.
+name: Nicolás Bon Landing
+description: Visual identity of a software developer's one-page portfolio
 colors:
-  primary: "{colors.blue}"
-  background: "{colors.base}"
-  surface: "{colors.surface0}"
-  surface-raised: "{colors.surface1}"
-  border-subtle: "{colors.surface2}"
-  accent-primary: "{colors.blue}"
-  accent-secondary: "{colors.lavender}"
-  text-primary: "{colors.text}"
-  text-secondary: "{colors.subtext1}"
-  success: "{colors.green}"
-  warning: "{colors.yellow}"
-  error: "{colors.red}"
-  rosewater: "#F5E0DC"
-  flamingo: "#F2CDCD"
-  pink: "#F5C2E7"
-  mauve: "#CBA6F7"
-  red: "#F38BA8"
-  maroon: "#EBA0AC"
-  peach: "#FAB387"
-  yellow: "#F9E2AF"
-  green: "#A6E3A1"
-  teal: "#94E2D5"
-  sky: "#89DCEB"
-  sapphire: "#74C7EC"
-  blue: "#89B4FA"
-  lavender: "#B4BEFE"
+  primary: "#B4BEFE"
+  primary-hover: "#CDD0FF"
+  on-primary: "#11111B"
+  action: "#89B4FA"
+  action-hover: "#B4BEFE"
+  bg: "#1E1E2E"
+  surface: "#262738"
+  surface-hover: "#313244"
+  border: "#45475A"
   text: "#CDD6F4"
-  subtext1: "#BAC2DE"
-  subtext0: "#A6ADC8"
-  overlay2: "#9399B2"
-  overlay1: "#7F849C"
-  overlay0: "#6C7086"
-  surface2: "#585B70"
-  surface1: "#45475A"
-  surface0: "#313244"
-  base: "#1E1E2E"
-  mantle: "#181825"
-  crust: "#11111B"
-themes:
-  dark: mocha
-  light: latte
-  fallback: mocha
-  manual-preference-values:
-    - dark
-    - light
-spacing:
-  micro: 4px
-  xs: 8px
-  sm: 16px
-  md: 24px
-  lg: 32px
-  xl: 48px
-  2xl: 64px
+  muted: "#A6ADC8"
+  focus: "#F5E0DC"
+  success: "#A6E3A1"
+  warning: "#F9E2AF"
+  error: "#F38BA8"
+  light:
+    primary: "#1E66F5"
+    primary-hover: "#1C5EDB"
+    on-primary: "#FFFFFF"
+    action: "#1E66F5"
+    action-hover: "#1C5EDB"
+    bg: "#EFF1F5"
+    surface: "#FFFFFF"
+    surface-hover: "#E6E9EF"
+    border: "#ACB0BE"
+    text: "#4C4F69"
+    muted: "#5C5F77"
+    focus: "#1E66F5"
+    success: "#40A02B"
+    warning: "#DF8E1D"
+    error: "#D20F39"
+typography:
+  hero-title:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "4.25rem"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  contact-title:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "2.25rem"
+    fontWeight: 700
+    lineHeight: 1.1
+  section-title:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "0.08em"
+  subsection-title:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  card-title:
+    fontFamily: "Lato, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.25
+  lead:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    lineHeight: 1.6
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "1rem"
+    lineHeight: 1.5
+  body-sm:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    lineHeight: 1.5
+  caption:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.875rem"
+  small:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+  chip:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
 rounded:
-  control: 8px
-  button: 12px
-  card: 16px
-  pill: 9999px
+  control: "6px"
+  card: "12px"
+  full: "9999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
+  2xl: "64px"
+  max-width: "1440px"
+  touch-target: "44px"
+motion:
+  state-change:
+    duration: "150ms"
+    timingFunction: "ease"
+  hover-lift:
+    duration: "250ms"
+    timingFunction: "cubic-bezier(0.4, 0, 0.2, 1)"
+  reveal:
+    duration: "800ms"
+    timingFunction: "cubic-bezier(0.16, 1, 0.3, 1)"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.body}"
+    rounded: "{rounded.card}"
+    height: "44px"
+  button-primary-hover:
+    backgroundColor: "{colors.primary-hover}"
+    textColor: "{colors.on-primary}"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.lg}"
+  chip:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.muted}"
+    typography: "{typography.chip}"
+    rounded: "{rounded.full}"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    height: "44px"
 ---
 
-# Nicolás Bon - Decisiones de diseño
+# Nicolás Bon Landing
 
-## Estado actual
+## Overview
 
-El producto publicado es una landing de una sola página en `/`. Renderiza español inicialmente y permite cambiar ES/EN en cliente sin cambiar la URL. La interfaz oscura Catppuccin Mocha está aprobada; el tema claro Latte permanece pendiente de pulido visual.
+A developer's code editor, turned into a portfolio: the Catppuccin theme, one column of thought and nothing blinking for attention. Blue-led, quietly warm.
 
-El orden actual de secciones es **Hero**, **Projects**, **About** con **Process** integrado, **Contact** y **Footer**. `docs/CONTENT.md` es la fuente editorial canónica. Services, Capabilities, Credentials, Privacy Notice y páginas o destinos de navegación independientes de Process no son arquitectura vigente.
+It is read by recruiters and possible clients who decide in a minute. They should meet a person first, then see real work, then find an easy way to write. The projects carry the proof; the interface stays calm around them.
 
-## Dirección visual
+`src/styles/tokens.css` holds the tokens in use. The approved boards, `@design/landing-foundations-mocha.png`, `@design/landing-foundations-latte.png` and `@design/landing-components.png`, show the intent; where they differ from the site, the site wins. Copy lives in `@CONTENT.md`.
 
-- Catppuccin Mocha lidera la UI oscura; Catppuccin Latte es su contraparte clara.
-- Blue es el color principal de identidad y acción. Lavender es un acento de apoyo controlado; Mauve es excepcional.
-- Green, Yellow y Red son semánticos. Peach, Pink y Rosewater son detalles puntuales, no identidades competidoras.
-- La profundidad surge de capas tonales y bordes sutiles antes que de sombras. Los glows y gradientes se reservan para el hero, CTA principal y highlights seleccionados.
-- Lato se usa para headings. Inter se usa para UI, body, cards de proyecto, botones y formularios.
-- El framing browser/macOS es un tratamiento localizado de hero o media, nunca decoración repetida.
+## Colors
 
-## Tokens
+Blue to orient, color to inform. The palette is Catppuccin: Mocha is the lead theme, at the top level of the tokens, and Latte is its light twin, under `light`. The site follows the visitor's saved choice, then the system, then Mocha.
 
-### Mocha
+- **Primary** fills the one main action. It is lavender on Mocha and blue on Latte.
+- **Action** is the blue of links, section titles, the active nav item and icons.
+- **Surface** lifts cards and fields one step from the background; **border** draws their edge.
+- **Success, warning and error** only report a state, always with words.
+- The other Catppuccin hues stay out until something needs a meaning of its own.
 
-| Token | Hex | Rol |
-| --- | --- | --- |
-| `blue` | `#89B4FA` | Identidad y acción principal. |
-| `lavender` | `#B4BEFE` | Énfasis y foco de apoyo. |
-| `text` / `subtext1` / `subtext0` | `#CDD6F4` / `#BAC2DE` / `#A6ADC8` | Lectura primaria y secundaria. |
-| `surface2` / `surface1` / `surface0` | `#585B70` / `#45475A` / `#313244` | Bordes y superficies elevadas. |
-| `base` / `mantle` / `crust` | `#1E1E2E` / `#181825` / `#11111B` | Capas de fondo. |
-| `green` / `yellow` / `red` | `#A6E3A1` / `#F9E2AF` / `#F38BA8` | Éxito, advertencia y error. |
+## Typography
 
-Los tokens Mocha restantes del front matter quedan reservados para sus roles semánticos o de apoyo documentados.
+Two voices. Lato gives headings a warm, human shape; Inter does the reading, the buttons and the hero statement. Section titles are uppercase, open and blue, like a label on a drawer. The hero title is fluid and shrinks to `2.25rem` on small screens.
 
-### Latte
+## Layout
 
-Latte preserva los mismos nombres y roles de token.
+One page, read top to bottom: Hero, Projects, About with the process, Contact, Footer. The order never changes between phone and desktop. Content is capped at `1440px`, gutters included, and sections are separated by `64px` of air and a thin line. Columns collapse at `900px`, and the page must make sense as a single vertical read.
 
-| Token | Hex |
-| --- | --- |
-| `rosewater` | `#DC8A78` |
-| `flamingo` | `#DD7878` |
-| `pink` | `#EA76CB` |
-| `mauve` | `#8839EF` |
-| `red` | `#D20F39` |
-| `maroon` | `#E64553` |
-| `peach` | `#FE640B` |
-| `yellow` | `#DF8E1D` |
-| `green` | `#40A02B` |
-| `teal` | `#179299` |
-| `sky` | `#04A5E5` |
-| `sapphire` | `#209FB5` |
-| `blue` | `#1E66F5` |
-| `lavender` | `#7287FD` |
-| `text` | `#4C4F69` |
-| `subtext1` | `#5C5F77` |
-| `subtext0` | `#6C6F85` |
-| `overlay2` | `#7C7F93` |
-| `overlay1` | `#8C8FA1` |
-| `overlay0` | `#9CA0B0` |
-| `surface2` | `#ACB0BE` |
-| `surface1` | `#BCC0CC` |
-| `surface0` | `#CCD0DA` |
-| `base` | `#EFF1F5` |
-| `mantle` | `#E6E9EF` |
-| `crust` | `#DCE0E8` |
+## Elevation & Depth
 
-### Espaciado y forma
+Depth comes from tone first: background, surface, border. Cards add one soft shadow and rise a little on hover. Blur belongs to the sticky header and to layers over a photo or a dialog.
 
-| Grupo | Decisión |
-| --- | --- |
-| Espaciado | `4px`, `8px`, `16px`, `24px`, `32px`, `48px`, `64px`; grilla de 8px con micro-step de 4px. |
-| Radio | `8px` controles, `12px` botones, `16px` cards, `9999px` solo chips, status y controles compactos. |
-| Foco | Visible y reconocible sobre la superficie activa; no debe depender de un halo difuso. |
+## Shapes
 
-## Comportamiento de tema
+Corners are soft and few: `6px` for fields and small controls, `12px` for buttons and cards. Full pills are for chips, round icon buttons and the wide "more projects" button. The hero portrait breaks out of a flat blue disc, the only decorative shape on the page.
 
-| Área | Decisión |
-| --- | --- |
-| Resolución | Preferencia manual guardada (`dark` o `light`) → preferencia del sistema → fallback Mocha. |
-| Independencia | Idioma, URL, hash y navegación interna no reinician ni controlan el tema. |
-| Control | Control binario, localizado y operable con teclado, con objetivo mínimo de `44x44px`; el ícono muestra la acción disponible. |
-| Renderizado | Resolver antes de la primera pintura; actualizar `color-scheme` y `meta[name="theme-color"]`; evitar reload y layout shift. |
-| Movimiento | Mantener las transiciones de color breves y desactivarlas con `prefers-reduced-motion`. |
+## Motion
 
-## Restricciones de componentes
+Content settles into place once, as it enters the screen, on a long, soft curve. Everything the visitor touches answers in `150–250ms`. The strip of technologies is the only thing that keeps moving. With `prefers-reduced-motion` content is simply there.
 
-- Las acciones principales usan Blue y el radio `button`.
-- La información y acciones esenciales de proyecto permanecen disponibles sin hover.
-- Las cards de proyecto comunican visual, nombre, contexto, descripción breve, tecnologías y acciones disponibles.
-- Desktop y mobile preservan el mismo orden de secciones. Mobile debe ser comprensible en un flujo vertical sin hover.
-- No usar forma pill para cards, paneles ni botones generales.
+## Voice & Content Strategy
 
-## Restricciones de contenido
+First person, plain and concrete, in Argentine Spanish or English: `¿Hablamos?`, `Entender primero. Construir mejor.` It says what was built and with which role, without superlatives. Buttons name the action: `Enviar mensaje`, `Ver CV`.
 
-- Mantener una identidad profesional personal; no crear identidades separadas para audiencias distintas.
-- Describir Nido honestamente como un capstone universitario de ocho personas, nunca como trabajo pago ni producto de propiedad exclusiva de Nicolás.
-- Verificar afirmaciones de contribución individual, proyectos, educación, credenciales y experiencia contra evidencia canónica vigente antes de publicar.
-- No exponer teléfono personal ni enlace directo de WhatsApp en documentación compartida o copy público.
-- No presentar servicios operativos o integraciones no seleccionados como configurados.
+## Components
 
-## Referencias vigentes
+- **Buttons:** one filled primary per block; the second choice is an outline in the same hue.
+- **Project card:** image, name, dates, short description and technologies. On hover devices the links appear over the image, and also on keyboard focus; on touch they are always visible.
+- **Process card:** numbered step with an icon badge, a line of text and tags.
+- **Contact form:** visible labels, errors under the field, result announced in a dialog.
+- **Header:** sticky, with the language switch and a theme button that shows the available option.
 
-- `docs/CONTENT.md` - copy bilingüe canónico y reglas de idioma en runtime.
-- `docs/design/landing-foundations-mocha.png` - foundations vigentes del tema oscuro.
-- `docs/design/landing-foundations-latte.png` - foundations vigentes del tema claro.
-- `docs/design/landing-components.png` - referencia vigente de componentes.
+## Do's and Don'ts
 
-Las exploraciones históricas se conservan por separado bajo `docs/design/archive/`; no son autoridad de diseño para el producto actual.
+- **Do** keep every project fact readable without hover.
+- **Do** keep focus visible with a solid outline and touch targets at 44×44px.
+- **Do** check new color pairs in both themes; Latte has much less room.
+- **Don't** use green, yellow or red as decoration.
+- **Don't** add glows, gradients or browser frames around content.
+- **Don't** turn cards, panels or general buttons into pills.
+- **Don't** show invented metrics, logos or testimonials.

@@ -42,6 +42,14 @@ Este documento contiene el copy canónico bilingüe aprobado de la landing para 
 - The root page contains Hero, Projects, About with the embedded Process content, Contact, and Footer.
 - Services, Capabilities, Credentials, Privacy Notice, and standalone Process routes or navigation targets are not part of the published product.
 
+## Claims and privacy
+
+- Keep one personal professional identity; do not create separate identities for different audiences.
+- Describe Nido honestly as a university capstone built by eight people, never as paid work or as a product owned only by Nicolás.
+- Verify claims about individual contribution, projects, education, credentials and experience against current canonical evidence before publishing.
+- Do not expose the personal phone number or a direct WhatsApp link in shared documentation or public copy.
+- Do not present services or integrations that were not chosen as if they were set up.
+
 ## Español
 
 ### Hero
